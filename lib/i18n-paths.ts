@@ -12,7 +12,7 @@
  * The English data files check at build time that they define exactly these
  * pages.
  */
-import type { Locale } from "./i18n";
+import { LOCALES, type Locale } from "./i18n";
 import SERVICE_URLS_FR from "./service-urls.json";
 import { CITY_LINKS_EN } from "./city-list";
 
@@ -70,6 +70,16 @@ for (const [fr, en] of Object.entries(POST_SLUGS_EN)) FR_TO_EN.set(`/blog/${fr}`
 for (const [fr, en] of Object.entries(PROJECT_SLUGS_EN)) FR_TO_EN.set(`/realisations/${fr}`, `/en/portfolio/${en}`);
 const EN_TO_FR = new Map<string, string>([...FR_TO_EN].map(([fr, en]) => [en, fr]));
 
+/**
+ * Arabic lives under /ar with the same slugs as English (the English keyword
+ * URL is the one that ranks; Arabic script in a path is lossy over the wire and
+ * hostile to copy-paste). So the Arabic map is the English map with its /en
+ * prefix swapped for /ar, and no second set of slug files to keep in sync.
+ */
+const toAr = (en: string) => (en === "/en" ? "/ar" : en.replace(/^\/en\//, "/ar/"));
+const FR_TO_AR = new Map<string, string>([...FR_TO_EN].map(([fr, en]) => [fr, toAr(en)]));
+const AR_TO_FR = new Map<string, string>([...FR_TO_AR].map(([fr, ar]) => [ar, fr]));
+
 /** Splits "/a/b#c" into ["/a/b", "#c"], so a fragment or query survives the swap. */
 function split(path: string): [string, string] {
   const i = path.search(/[?#]/);
@@ -89,13 +99,28 @@ export function enPath(path: string): string | null {
   return en === undefined ? null : en + rest;
 }
 
-/** The French address of an English page, or null when it has none. */
+/** The Arabic address of a French page, or null when it has none. */
+export function arPath(path: string): string | null {
+  if (!internal(path)) return path;
+  const [p, rest] = split(path);
+  if (p === "/ar" || p.startsWith("/ar/")) return path;
+  const ar = FR_TO_AR.get(p) ?? (p.startsWith("/industries/") ? `/ar${p}` : undefined);
+  return ar === undefined ? null : ar + rest;
+}
+
+/** The French address of an English or Arabic page, or null when it has none. */
 export function frPath(path: string): string | null {
   if (!internal(path)) return path;
   const [p, rest] = split(path);
-  if (p !== "/en" && !p.startsWith("/en/")) return path;
-  const fr = EN_TO_FR.get(p) ?? (p.startsWith("/en/industries/") ? p.slice(3) : undefined);
-  return fr === undefined ? null : fr + rest;
+  if (p === "/en" || p.startsWith("/en/")) {
+    const fr = EN_TO_FR.get(p) ?? (p.startsWith("/en/industries/") ? p.slice(3) : undefined);
+    return fr === undefined ? null : fr + rest;
+  }
+  if (p === "/ar" || p.startsWith("/ar/")) {
+    const fr = AR_TO_FR.get(p) ?? (p.startsWith("/ar/industries/") ? p.slice(3) : undefined);
+    return fr === undefined ? null : fr + rest;
+  }
+  return path;
 }
 
 /**
@@ -113,6 +138,9 @@ const EN_FALLBACK: [string, string][] = [
   ["/industries/", "/en/industries"],
 ];
 
+/** Same as EN_FALLBACK, for the Arabic site under /ar. */
+const AR_FALLBACK: [string, string][] = EN_FALLBACK.map(([prefix, en]) => [prefix, toAr(en)]);
+
 /**
  * French path -> the same page in `locale`, or the English index of its
  * section when that page has no English version. External links, mailto:,
@@ -123,15 +151,32 @@ const EN_FALLBACK: [string, string][] = [
  */
 export function localize(path: string, locale: Locale): string {
   if (locale === "fr") return path;
+  if (locale === "ar") {
+    const ar = arPath(path);
+    if (ar !== null) return ar;
+    const [p] = split(path);
+    return AR_FALLBACK.find(([prefix]) => p.startsWith(prefix))?.[1] ?? "/ar";
+  }
   const en = enPath(path);
   if (en !== null) return en;
   const [p] = split(path);
   return EN_FALLBACK.find(([prefix]) => p.startsWith(prefix))?.[1] ?? "/en";
 }
 
-/** Where the language switch points from the page at `pathname`. */
+/** Where the language switch points from the page at `pathname` (binary fr/en; kept for callers that predate Arabic — the header uses localeLinks). */
 export function switchPath(pathname: string, current: Locale): string {
   return current === "fr" ? enPath(pathname) ?? "/en" : frPath(pathname) ?? "/";
+}
+
+/**
+ * The same page in every language other than `current`, for the language
+ * switcher. Resolves through the French pivot so a switch from Arabic to
+ * English (or back) lands on the right page, and falls back to the section
+ * index when a translation is missing, exactly as localize() does.
+ */
+export function localeLinks(pathname: string, current: Locale) {
+  const fr = current === "fr" ? pathname || "/" : frPath(pathname) ?? "/";
+  return LOCALES.filter((l) => l !== current).map((l) => ({ locale: l, href: localize(fr, l) }));
 }
 
 /** hreflang set for a page, given its French path: fr, en and x-default (French). */
@@ -139,6 +184,10 @@ export function languageAlternates(fr: string) {
   /* enPath, not localize: a link may fall back to the section index, but
      hreflang may not. Claiming /en/blog is the English version of a post is
      a false alternate, so an untranslated page simply declares none. */
+  const out: Record<string, string> = { fr, "x-default": fr };
   const en = enPath(fr);
-  return en === null ? { fr, "x-default": fr } : { fr, en, "x-default": fr };
+  if (en !== null) out.en = en;
+  const ar = arPath(fr);
+  if (ar !== null) out.ar = ar;
+  return out;
 }

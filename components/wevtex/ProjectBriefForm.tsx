@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 /**
  * The project brief on /contact — three short steps rather than one long form.
  *
@@ -126,6 +127,60 @@ const T = {
     submit: "Get my free quote",
     note: "Your details stay confidential. We reply during office hours.",
   },
+  ar: {
+    services: [
+      "إنشاء موقع إلكتروني",
+      "متجر إلكتروني",
+      "تطبيق جوال",
+      "برنامج سطح مكتب",
+      "تحسين محركات البحث (SEO)",
+      "Google Maps والسيو المحلي",
+      "إعلانات على الإنترنت (Google، Meta)",
+      "روبوت WhatsApp",
+      "إعادة تصميم موقع قائم",
+      "لست متأكّداً بعد",
+    ],
+    employees: ["مستقلّ / شخص واحد", "2 إلى 10", "11 إلى 50", "51 إلى 200", "أكثر من 200"],
+    budgets: ["أقل من 5,000 درهم", "5,000 – 15,000 درهم", "15,000 – 30,000 درهم", "30,000 – 60,000 درهم", "أكثر من 60,000 درهم", "يُحدَّد معاً"],
+    timelines: ["في أقرب وقت", "خلال شهر", "1 إلى 3 أشهر", "أكثر من 3 أشهر", "أستكشف فقط"],
+    steps: ["بياناتك", "شركتك ومشروعك", "مُلخّصك"],
+    err: {
+      name: "الرجاء إدخال اسمك.",
+      email: "الرجاء إدخال بريد إلكتروني صالح.",
+      phone: "الرجاء إدخال رقم هاتف صالح.",
+      business: "الرجاء إدخال اسم شركتك.",
+      employees: "أخبرنا بحجم شركتك.",
+      service: "اختر نوع المشروع.",
+      budget: "حدّد نطاق الميزانية.",
+      timeline: "حدّد الأجل المفضّل.",
+      message: "صِف مشروعك بكلمات قليلة.",
+    },
+    eyebrow: "مشروعك",
+    h3: "حدّثنا عن ",
+    h3Em: "مشروعك.",
+    name: "الاسم الكامل",
+    namePh: "اسمك الكامل",
+    email: "البريد الإلكتروني",
+    emailPh: "you@company.com",
+    phone: "الهاتف / WhatsApp",
+    business: "الشركة",
+    businessPh: "اسم شركتك",
+    employeesLabel: "عدد الموظّفين",
+    employeesPh: "اختر نطاقاً",
+    service: "نوع المشروع",
+    servicePh: "اختر نوعاً",
+    budget: "الميزانية التقديرية",
+    budgetPh: "اختر نطاقاً",
+    timeline: "الأجل المفضّل",
+    timelinePh: "اختر أجلاً",
+    message: "صِف مشروعك",
+    messagePh: "ما تريد بناءه، ومتى، وما يهمّك أكثر.",
+    back: "→ رجوع",
+    next: "التالي ←",
+    sending: "جارٍ الإرسال…",
+    submit: "احصل على عرض سعري المجاني",
+    note: "تبقى بياناتك سرّية. نردّ خلال ساعات العمل.",
+  },
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -155,7 +210,7 @@ const EMPTY: Values = {
 };
 
 export function ProjectBriefForm() {
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const TOTAL = t.steps.length;
   const { status, error, submit, setStatus, setError } = useLeadSubmit();
   const [step, setStep] = useState(0);

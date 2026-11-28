@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -134,7 +135,7 @@ function Block({ block }: { block: PostBlock }) {
 export function BlogPostView({ post, related }: { post: Post; related: PostCard[] }) {
   useReveal();
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
   const lp = useLp();
   const spacing = locale === "fr" ? frenchSpacing : (s: string) => s;
   const { SERVICES } = useHomeContent();

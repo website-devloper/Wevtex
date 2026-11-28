@@ -441,10 +441,10 @@ export async function getClients(): Promise<ClientLogo[]> {
  */
 function tiersFor(serviceId: string, locale: Locale): PriceTier[] {
   return (PACKS[serviceId] ?? []).map((t) => ({
-    name: t[locale].name,
+    name: (t[locale as "fr" | "en"] ?? t.en).name,
     price: locale === "en" ? formatAmount(t.price, "en") : t.price,
-    note: t[locale].note,
-    features: [...t[locale].features],
+    note: (t[locale as "fr" | "en"] ?? t.en).note,
+    features: [...(t[locale as "fr" | "en"] ?? t.en).features],
     ...(t.featured ? { featured: true } : {}),
     ...(t.showFrom ? {} : { from: false }),
     ...(t.unit ? { unit: t.unit } : {}),

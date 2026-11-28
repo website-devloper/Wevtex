@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -81,7 +82,7 @@ const WHATSAPP = (
 
 export function IndustryDetail({ industry, services }: { industry: Industry; services: IndustryService[] }) {
   useReveal();
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
   const { SERVICES } = useHomeContent();
 

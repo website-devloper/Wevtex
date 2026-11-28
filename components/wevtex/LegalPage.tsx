@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -40,7 +41,7 @@ export function LegalPage({
   cta?: { label: string; href: string };
 }) {
   useReveal();
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
 
   return (
     <div className="wevtex mode-light">

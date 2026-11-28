@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -115,7 +116,7 @@ const T = {
 
 export function IaView({ data }: { data: IaData }) {
   useReveal();
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
 
   return (

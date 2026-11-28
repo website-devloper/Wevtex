@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 /**
  * Wevtex — Réalisations (/portfolio and /en/portfolio).
  *
@@ -39,11 +40,21 @@ const T = {
     quote: "Get my free quote",
     brief: "Send my brief",
   },
+  ar: {
+    eyebrow: "أعمالنا",
+    h1a: "مشاريع مُسلَّمة،",
+    h1b: "على الإنترنت ",
+    h1Em: "وقابلة للمعاينة.",
+    lede: " نموذجاً لمواقع أنجزتها وكالتنا لشركات مغربية ودولية: مواقع تعريفية، متاجر إلكترونية، منصّات وتطبيقات. كلّها حيّة على الإنترنت: افتحها، فهي مواقع حقيقية لا نماذج.",
+    next: "المشروع التالي في هذه الصفحة قد يكون مشروعك.",
+    quote: "اطلب عرض سعري المجاني",
+    brief: "أرسل مُلخّصي",
+  },
 };
 
 export function PortfolioView({ projects }: { projects: Project[] }) {
   useReveal();
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
 
   return (

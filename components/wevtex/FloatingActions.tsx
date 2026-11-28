@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { useLocale } from "./locale";
 import { WHATSAPP_URL } from "@/lib/site-links";
@@ -22,6 +23,11 @@ const T = {
     top: "Back to top",
     text: "Hello Wevtex, I'd like to talk about my project.",
   },
+  ar: {
+    whatsapp: "راسلنا على WhatsApp",
+    top: "العودة إلى الأعلى",
+    text: "مرحباً Wevtex، أودّ التحدّث عن مشروعي.",
+  },
 };
 
 /** The ring is drawn as one circle; this is its length. */
@@ -29,7 +35,7 @@ const RADIUS = 21;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export function FloatingActions() {
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const [showTop, setShowTop] = useState(false);
   /** 0 at the top of the page, 1 at the bottom. */
   const [progress, setProgress] = useState(0);

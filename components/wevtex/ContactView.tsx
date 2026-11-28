@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 /**
  * Wevtex — Contact. Three sections: hero, contact, FAQ.
  *
@@ -79,7 +80,7 @@ const T = {
 export function ContactView({ faqs }: { faqs: ContactFaq[] }) {
   useReveal();
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
 
   return (
     <div className="wevtex mode-light">

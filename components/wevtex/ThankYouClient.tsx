@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -38,10 +39,19 @@ const T = {
     wa: "Message us on WhatsApp meanwhile",
     work: "See delivered websites",
   },
+  ar: {
+    eyebrow: "تمّ استلام رسالتك",
+    h1: "شكراً، طلبك",
+    h1b: "وصلنا ",
+    h1Em: "بنجاح.",
+    p: "بريد تأكيد في طريقه إليك الآن. نعود إليك خلال ساعات العمل، من الإثنين إلى الجمعة من 9 صباحاً إلى 6 مساءً، والسبت من 10 صباحاً إلى 2 ظهراً (بتوقيت المغرب).",
+    wa: "راسلنا على WhatsApp في أثناء ذلك",
+    work: "شاهد المواقع المُسلَّمة",
+  },
 };
 
 export function ThankYouClient() {
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
 
   return (

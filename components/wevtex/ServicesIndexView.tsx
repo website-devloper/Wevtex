@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 /**
  * Wevtex — page Services (/services and /en/services).
  *
@@ -48,11 +49,25 @@ const T = {
     ctaEm: "really need?",
     ctaText: "Describe your business in two lines on WhatsApp. We'll tell you which service makes sense for you, and which one would be of no use.",
   },
+  ar: {
+    eyebrow: "خدماتنا",
+    h1a: "اختر النتيجة،",
+    h1Em: "ونتكفّل بالباقي.",
+    lede: "خدمات وكالة ويب وتسويق رقمي في المغرب، من الموقع التعريفي إلى الأتمتة. لكل خدمة: ما تجلبه لك، كيف تجري، وسعرها معلناً.",
+    alt: (name: string) => `${name}، رسم توضيحي من Wevtex`,
+    price: (p: string) => `${p} درهم`,
+    fromNote: "من · ",
+    included: "شاهد ما يتضمّنه",
+    ctaA: "لست متأكّداً ممّا",
+    ctaB: "",
+    ctaEm: "تحتاجه فعلاً؟",
+    ctaText: "صِف نشاطك في سطرين على WhatsApp. نخبرك أي خدمة تناسبك، وأيّها لن تفيدك.",
+  },
 };
 
 export function ServicesIndexView() {
   useReveal();
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
   const { SERVICES } = useHomeContent();
 

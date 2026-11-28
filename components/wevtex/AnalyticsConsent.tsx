@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { useLocale, useLp } from "./locale";
@@ -35,6 +36,13 @@ const T = {
     refuse: "Decline",
     accept: "Accept",
   },
+  ar: {
+    label: "قياس الجمهور",
+    text: "نودّ قياس زيارات الموقع لمعرفة الصفحات المفيدة لك. لا شيء يُحمَّل قبل موافقتك، ولا نقوم بأي إعلان موجّه.",
+    link: "اقرأ سياسة الخصوصية",
+    refuse: "رفض",
+    accept: "قبول",
+  },
 };
 
 function readChoice(): Choice | null {
@@ -60,7 +68,7 @@ export function AnalyticsConsent({ gaId }: { gaId?: string }) {
   // at someone who already answered.
   const [ready, setReady] = useState(false);
   const barRef = useRef<HTMLDivElement | null>(null);
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
 
   useEffect(() => {

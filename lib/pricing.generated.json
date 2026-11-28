@@ -11,8 +11,7 @@
       "Concurrentiel": "2 500"
     },
     "local-seo": {
-      "Mise en place": "600",
-      "Basic": "500"
+      "Mise en place": "600"
     },
     "ads": {
       "Lancement": "200"
@@ -27,12 +26,7 @@
       "Entreprises": "6000"
     }
   },
-  "monthly": {
-    "whatsapp-bots": {
-      "Essentiel": "390",
-      "Qualification": "690"
-    }
-  },
+  "monthly": {},
   "packs": {
     "website-creation": [
       {
@@ -252,34 +246,6 @@
             "10 local directories"
           ]
         }
-      },
-      {
-        "key": "Basic",
-        "price": "500",
-        "showFrom": true,
-        "featured": false,
-        "fr": {
-          "name": "Basic",
-          "note": "Mise en place · puis 500 DH par mois",
-          "features": [
-            "Compte WhatsApp API",
-            "50 Chat / Mois",
-            "Réponses aux questions courantes",
-            "Transmission à votre équipe",
-            "Réglage mensuel"
-          ]
-        },
-        "en": {
-          "name": "Basic",
-          "note": "Setup · then MAD 500 a month",
-          "features": [
-            "WhatsApp API account",
-            "Up to 50 Chat / Month",
-            "Answers to common questions",
-            "Handover to your team",
-            "Monthly tuning"
-          ]
-        }
       }
     ],
     "ads": [
@@ -419,7 +385,7 @@
   "addons": [
     {
       "id": "extra-page",
-      "price": "250",
+      "price": "500",
       "unit": {
         "fr": "par page",
         "en": "per page"
@@ -435,7 +401,7 @@
     },
     {
       "id": "copywriting",
-      "price": "200",
+      "price": "A partir de 500",
       "unit": {
         "fr": "par page",
         "en": "per page"
@@ -451,7 +417,7 @@
     },
     {
       "id": "second-language",
-      "price": "900",
+      "price": "600",
       "unit": {
         "fr": "par langue",
         "en": "per language"
@@ -467,7 +433,7 @@
     },
     {
       "id": "logo",
-      "price": "900",
+      "price": "A partir de 500",
       "unit": {
         "fr": "forfait",
         "en": "one-off"
@@ -483,23 +449,23 @@
     },
     {
       "id": "payment",
-      "price": "900",
+      "price": "1000",
       "unit": {
         "fr": "forfait",
         "en": "one-off"
       },
       "fr": {
         "h": "Paiement en ligne",
-        "p": "Intégration du paiement par carte (CMI) ou PayPal, tests de bout en bout compris."
+        "p": "Intégration du paiement par PayPal, tests de bout en bout compris."
       },
       "en": {
         "h": "Online payment",
-        "p": "Card payment (CMI) or PayPal integration, end-to-end testing included."
+        "p": "PayPal integration, end-to-end testing included."
       }
     },
     {
       "id": "maintenance",
-      "price": "300",
+      "price": "A partir de 400",
       "unit": {
         "fr": "par mois",
         "en": "per month"
@@ -527,22 +493,6 @@
       "en": {
         "h": "Hosting and domain",
         "p": "From the second year: hosting, domain, SSL certificate and mailboxes."
-      }
-    },
-    {
-      "id": "training",
-      "price": "300",
-      "unit": {
-        "fr": "l'heure",
-        "en": "per hour"
-      },
-      "fr": {
-        "h": "Formation supplémentaire",
-        "p": "Prise en main de votre espace d'administration, en visio, enregistrée pour votre équipe."
-      },
-      "en": {
-        "h": "Extra training",
-        "p": "A walkthrough of your admin area, over video, recorded for your team."
       }
     }
   ]

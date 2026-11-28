@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import Image from "next/image";
 import { useHomeContent } from "./useHomeContent";
 import { FloatingActions } from "./FloatingActions";
@@ -53,6 +54,26 @@ const T = {
     privacy: "Privacy policy",
     legal: "Legal notice",
   },
+  ar: {
+    pages: [
+      ["الرئيسية", HOME_URL], ["الأسعار", "/tarifs"], ["أعمالنا", PORTFOLIO_URL], ["الأسئلة الشائعة", "/faq"], ["المدوّنة", "/blog"], ["وكالة الذكاء الاصطناعي", "/agence-developpement-ia-maroc"], ["تواصل", CONTACT_URL],
+    ],
+    sectors: [
+      ["الصحة والعافية", "healthcare-wellness"], ["العقار", "professional-services"],
+      ["التعليم", "education-elearning"], ["التجارة", "ecommerce-retail"],
+      ["الضيافة", "tourism-hospitality"], ["المالية", "professional-services"],
+      ["التقنية", "creative-media-tech"],
+    ],
+    homeAria: "Wevtex — الرئيسية",
+    about: "وكالة تسويق رقمي في الدار البيضاء. مواقع وحملات تجلب عملاء للشركات في المغرب وخارجه، بسعر معلن وكل شيء باسمك.",
+    navigation: "التنقّل",
+    services: "الخدمات",
+    sectorsTitle: "القطاعات",
+    cities: "المدن",
+    rights: "© 2026 Wevtex. جميع الحقوق محفوظة.",
+    privacy: "سياسة الخصوصية",
+    legal: "الإشعارات القانونية",
+  },
 } as const;
 
 /* Icons keyed to SOCIALS in lib/site-links.ts — an entry with an empty url is
@@ -78,7 +99,7 @@ function FooterCol({ title, items, split }: { title: string; items: [string, str
 
 export function SiteFooter() {
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
   const lp = useLp();
   const { SERVICES } = useHomeContent();
 

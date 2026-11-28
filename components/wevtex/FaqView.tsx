@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -47,7 +48,7 @@ const ARROW = (
 
 export function FaqView({ groups }: { groups: FaqGroup[] }) {
   useReveal();
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
   const count = groups.reduce((n, g) => n + g.items.length, 0);
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import type { Project } from "@/lib/projects-data";
 import { useLocale } from "./locale";
 
@@ -21,6 +22,7 @@ import { useLocale } from "./locale";
 const T = {
   fr: { open: "Ouvrir le site ", visit: "Voir le site web" },
   en: { open: "Open the website of ", visit: "Visit the website" },
+  ar: { open: "افتح موقع ", visit: "زُر الموقع" },
 };
 
 const ARROW = (
@@ -31,7 +33,7 @@ const ARROW = (
 
 export function ProjectShowcase({ projects }: { projects: Project[] }) {
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
   const href = (slug: string) => (locale === "en" ? `/en/portfolio/${slug}` : `/realisations/${slug}`);
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -56,7 +57,7 @@ const ARROW = (
 export function BlogIndexView({ posts }: { posts: PostCard[] }) {
   useReveal();
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
   const lp = useLp();
   const spacing = locale === "fr" ? frenchSpacing : (s: string) => s;
   const [lead, ...rest] = posts;

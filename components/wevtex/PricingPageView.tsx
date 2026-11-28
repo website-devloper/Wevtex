@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -66,6 +67,28 @@ const T = {
     footB: "Write to us, the answer comes the same working day.",
     askText: "Hello Wevtex, I have a question about your pricing.",
   },
+  ar: {
+    eyebrow: "الأسعار",
+    h1: "أسعارنا،",
+    h1Em: "معلنة.",
+    lede:
+      "كل باقة معلنة بما تتضمّنه. عرض السعر يؤكّد الثمن، لا يضخّمه، ولا تدفع إلا حين ترضى.",
+    cta: "اطلب عرض سعري المجاني",
+    ask: "اطرح سؤالاً على WhatsApp",
+    popular: "الأكثر طلباً",
+    from: "من",
+    cur: "درهم",
+    choose: "اختر هذه الباقة",
+    seeService: "شاهد الخدمة",
+    addonsEyebrow: "خيارات إضافية",
+    addonsH: "الإضافات،",
+    addonsEm: "بالسعر نفسه للجميع.",
+    addonsLede:
+      "تُضاف إلى أي باقة، قبل الإطلاق أو بعده. كل خيار يُسعّر عند إعداد عرض السعر.",
+    footA: "سؤال عن باقة أو خيار؟",
+    footB: "اكتب لنا، والجواب يصلك في اليوم نفسه خلال ساعات العمل.",
+    askText: "مرحباً Wevtex، لديّ سؤال عن أسعاركم.",
+  },
 };
 
 const CHECK = (
@@ -84,7 +107,7 @@ export function PricingPageView({ services }: { services: Service[] }) {
   useReveal();
   const locale = useLocale();
   const lp = useLp();
-  const t = T[locale];
+  const t = tr(T, locale);
   const priced = services.filter((s) => s.pricing && s.pricing.tiers.length > 0);
 
   return (
@@ -184,13 +207,13 @@ export function PricingPageView({ services }: { services: Service[] }) {
               {ADDONS.map((a) => (
                 <li key={a.id} className="addon-card">
                   <div className="addon-top">
-                    <h3 className="addon-h">{a[locale].h}</h3>
+                    <h3 className="addon-h">{(a[locale as "fr" | "en"] ?? a.en).h}</h3>
                     <span className="addon-price">
                       {a.price}<span className="cur">{t.cur}</span>
-                      <span className="addon-unit">{a.unit[locale]}</span>
+                      <span className="addon-unit">{tr(a.unit, locale)}</span>
                     </span>
                   </div>
-                  <p className="addon-p">{a[locale].p}</p>
+                  <p className="addon-p">{(a[locale as "fr" | "en"] ?? a.en).p}</p>
                 </li>
               ))}
             </ul>

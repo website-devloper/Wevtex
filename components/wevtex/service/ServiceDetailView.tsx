@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 /**
  * Vue détaillée d'une prestation (and its English twin).
  *
@@ -152,7 +153,7 @@ function Title({ text, em = [], as = "h2" }: { text: string; em?: string[]; as?:
 export function ServiceDetailView({ service }: { service: Service }) {
   useReveal();
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
   const lp = useLp();
   const { SERVICES: MARKETED } = useHomeContent();
   const askUrl = (name: string, extra = "") => `${WHATSAPP_URL}?text=` + encodeURIComponent(t.ask_url(name, extra));

@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 /**
  * Hero review badge — the Google Business profile, with the brand mark
  * recreated as inline SVG (no asset file needed).
@@ -21,6 +22,10 @@ const T = {
   en: {
     aria: "Read our Google reviews",
     count: (n: number) => (n > 1 ? `${n} Google reviews` : "1 Google review"),
+  },
+  ar: {
+    aria: "اقرأ تقييماتنا على Google",
+    count: (n: number) => (n > 1 ? `${n} تقييمات على Google` : "تقييم واحد على Google"),
   },
 };
 
@@ -53,7 +58,7 @@ function Stars({ tone }: { tone: "gold" | "green" }) {
 
 export function HeroReviews({ count, rating }: { count: number; rating: number }) {
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
   /* No reviews, no badge: five stars over nothing is the kind of claim this
      whole section exists to avoid. */
   if (count < 1) return null;

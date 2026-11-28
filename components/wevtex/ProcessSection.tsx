@@ -1,5 +1,6 @@
 "use client";
 
+import { tr, type Locale } from "@/lib/i18n";
 import { useEffect, useRef } from "react";
 import { ScrollRevealText } from "./ScrollRevealText";
 import { useLocale } from "./locale";
@@ -25,7 +26,7 @@ export type ProcessStep = {
   d: string;
 };
 
-const DEFAULTS: Record<"fr" | "en", { eyebrow: string; title: string; titleEm: string[]; steps: ProcessStep[] }> = {
+const DEFAULTS: Record<Locale, { eyebrow: string; title: string; titleEm: string[]; steps: ProcessStep[] }> = {
   fr: {
     eyebrow: "Notre méthode",
     title: "Du premier appel\nà la mise en ligne.",
@@ -48,6 +49,17 @@ const DEFAULTS: Record<"fr" | "en", { eyebrow: string; title: string; titleEm: s
       { n: "04", h: "Launch", p: "We publish the site, test everything, connect analytics and hand it over, with support that continues after launch.", d: "1–2 days" },
     ],
   },
+  ar: {
+    eyebrow: "طريقتنا",
+    title: "من أول اتصال\nإلى الإطلاق.",
+    titleEm: ["الإطلاق."],
+    steps: [
+      { n: "01", h: "التحديد", p: "مكالمة لفهم نشاطك وعملائك وأهدافك. تخرج بخطة واضحة قبل أن يبدأ أي شيء.", d: "1–2 يوم" },
+      { n: "02", h: "التصميم", p: "نصمّم موقعك ونحسّنه معك — ما تعتمده هو تماماً ما يُبنى.", d: "3–5 أيام" },
+      { n: "03", h: "التطوير", p: "موقع سريع وآمن ومصمّم للهاتف أولاً، مع نقطة أسبوعية لتعرف دائماً أين وصل المشروع.", d: "1–3 أسابيع" },
+      { n: "04", h: "الإطلاق", p: "ننشر الموقع، نختبر كل شيء، نربط الإحصاءات ونسلّمه لك، مع دعم يستمرّ بعد الإطلاق.", d: "1–2 يوم" },
+    ],
+  },
 };
 
 type Props = {
@@ -68,7 +80,7 @@ function proseFor(st: ProcessStep): string {
 }
 
 export function ProcessSection({ eyebrow, title, titleEm, subtitle, steps, tone = "cream" }: Props) {
-  const d = DEFAULTS[useLocale()];
+  const d = tr(DEFAULTS, useLocale());
   eyebrow = eyebrow ?? d.eyebrow;
   title = title ?? d.title;
   titleEm = titleEm ?? d.titleEm;

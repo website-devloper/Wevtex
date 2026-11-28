@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 /**
  * Sections shared between the homepage and /services.
  *
@@ -59,6 +60,28 @@ const T = {
     ctaPrimary: "Get my free quote",
     ctaSecondary: "See delivered websites",
   },
+  ar: {
+    bentoEyebrow: "الخدمات",
+    compare: "قارن الخدمات الثماني",
+    pricingEyebrow: "الأسعار",
+    popular: "الأكثر طلباً",
+    from: "من",
+    cur: "درهم",
+    noHidden: "لا رسوم خفيّة",
+    paySatisfied: "لا تدفع إلا حين ترضى",
+    special: "حاجة خاصة؟ لنتحدّث",
+    faqH2: "أسئلتك، ",
+    faqEm: "إجاباتنا",
+    faqSub: "الأسئلة الأكثر تكراراً حول طريقتنا وخدماتنا وأسلوب عملنا.",
+    waH3: "سؤال آخر؟",
+    waEm: "راسلنا على WhatsApp",
+    waP: "نحن هنا لمساعدتك. اكتب لنا متى شئت، ونردّ في أسرع وقت.",
+    waBtn: "تحدّث على WhatsApp",
+    privacy: "تبقى بياناتك سرّية. نحترم خصوصيتك.",
+    ctaEyebrow: "الخطوة التالية",
+    ctaPrimary: "اطلب عرض سعري المجاني",
+    ctaSecondary: "شاهد المواقع المُسلَّمة",
+  },
 };
 
 export const WHATSAPP_MARK = (
@@ -102,7 +125,7 @@ export function ServicesBento({
   heading: ReactNode;
   intro: string;
 }) {
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
   const { SERVICES } = useHomeContent();
 
@@ -157,7 +180,7 @@ export function PricingGrid({
   intro: ReactNode;
 }) {
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
   const { SERVICES } = useHomeContent();
 
   return (
@@ -224,7 +247,7 @@ export function PricingGrid({
 /* ------------------------------------------------------------------ */
 
 export function FaqSection() {
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const { FAQS } = useHomeContent();
 
   return (
@@ -297,7 +320,7 @@ export function CtaBand({
   secondaryHref?: string;
   secondaryLabel?: string;
 }) {
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
 
   return (

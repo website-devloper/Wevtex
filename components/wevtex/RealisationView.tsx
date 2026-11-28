@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import Image from "next/image";
 import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
@@ -77,12 +78,32 @@ const T = {
     moreEm: "live online.",
     all: "All our work",
   },
+  ar: {
+    home: "الرئيسية",
+    crumbs: "مسار التنقّل",
+    work: "أعمالنا",
+    built: " من إنجاز Wevtex",
+    visit: "زُر ",
+    similar: "مشروع مشابه؟",
+    open: "افتح موقع ",
+    shot: (title: string, cat: string) => `لقطة من موقع ${title}، ${cat} من إنجاز Wevtex`,
+    result: "النتيجة",
+    delivered: "ما سلّمناه",
+    live: "على الإنترنت",
+    sep: " : ",
+    seeService: "شاهد هذه الخدمة",
+    talk: "تحدّث عن مشروعي",
+    moreEyebrow: "أعمال أخرى",
+    moreA: "مشاريع أخرى ",
+    moreEm: "على الإنترنت.",
+    all: "كل أعمالنا",
+  },
 };
 
 export function RealisationView({ project: p, neighbours }: { project: Project; neighbours: Project[] }) {
   useReveal();
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
   const lp = useLp();
   const { SERVICES } = useHomeContent();
   const projectHref = (slug: string) => (locale === "en" ? `/en/portfolio/${slug}` : `/realisations/${slug}`);

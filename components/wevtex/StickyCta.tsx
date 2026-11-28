@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 /**
  * Mobile-only sticky action bar.
  *
@@ -13,11 +14,11 @@ import { useEffect, useState } from "react";
 import { WHATSAPP_URL, CONTACT_URL } from "@/lib/site-links";
 import { useLocale, useLp } from "./locale";
 
-const T = { fr: { quote: "Mon devis gratuit" }, en: { quote: "Get a free quote" } };
+const T = { fr: { quote: "Mon devis gratuit" }, en: { quote: "Get a free quote" }, ar: { quote: "عرض سعري المجاني" } };
 
 export function StickyCta({ whatsappUrl = WHATSAPP_URL }: { whatsappUrl?: string }) {
   const [shown, setShown] = useState(false);
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
 
   useEffect(() => {

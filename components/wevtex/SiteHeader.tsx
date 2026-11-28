@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { useHomeContent } from "./useHomeContent";
 import { useLocale, useLp } from "./locale";
-import { switchPath } from "@/lib/i18n-paths";
+import { localeLinks } from "@/lib/i18n-paths";
+import { tr, LOCALE_LABEL } from "@/lib/i18n";
 import { WHATSAPP_URL, TEL_URL, PHONE_DISPLAY, EMAIL, EMAIL_URL, CONTACT_URL, servicePath, industryPath, socialUrl, HOME_URL, PORTFOLIO_URL, PRICING_URL } from "@/lib/site-links";
 
 type Current = "services" | "work" | "reviews" | "pricing" | "contact";
@@ -110,7 +111,42 @@ const T = {
       ["public-sector-ngos", "Public sector & NGOs", "NGOs, public bodies, foundations"],
     ],
   },
+  ar: {
+    based: "مقرنا الدار البيضاء، نعمل في كل المغرب",
+    available: "متاحون لمشاريع جديدة",
+    homeAria: "Wevtex — الرئيسية",
+    services: "الخدمات",
+    buildHead: "البناء",
+    attractHead: "الجذب والتحويل",
+    sectors: "القطاعات",
+    sectorsHead: "اختر قطاعك",
+    work: "أعمالنا",
+    pricing: "الأسعار",
+    contact: "اتصل بنا",
+    quote: "طلب عرض سعر",
+    closeMenu: "إغلاق القائمة",
+    openMenu: "فتح القائمة",
+    mainMenu: "القائمة الرئيسية",
+    build: "البناء",
+    attract: "الجذب والتحويل",
+    allServices: "جميع الخدمات",
+    allSectors: "جميع القطاعات",
+    switchLabel: "اللغة",
+    industries: [
+      ["ecommerce-retail", "التجارة الإلكترونية والتجزئة", "الموضة، الجمال، المنزل، الأغذية"],
+      ["tourism-hospitality", "السياحة والضيافة", "الفنادق، وكالات السفر، المطاعم"],
+      ["professional-services", "الخدمات المهنية", "القانون، المالية، العقارات، الاستشارات"],
+      ["healthcare-wellness", "الصحة والعافية", "العيادات، النوادي الرياضية، المعالجون"],
+      ["industry-logistics", "الصناعة واللوجستيك", "البناء، التصنيع، النقل"],
+      ["education-elearning", "التعليم والتعلم الإلكتروني", "المدارس، التقنية التعليمية، مراكز التدريب"],
+      ["creative-media-tech", "الإبداع والإعلام والتقنية", "SaaS، التسويق، الإعلام، الحرفيون"],
+      ["public-sector-ngos", "القطاع العام والجمعيات", "المنظمات غير الحكومية، الإدارات، المؤسسات"],
+    ],
+  },
 } as const;
+
+/** How each language names itself, for the switcher's labels. */
+const ENDONYM: Record<string, string> = { fr: "Français", en: "English", ar: "العربية" };
 
 function MegaItem({ item }: { item: NavItem }) {
   return (
@@ -148,7 +184,7 @@ export function SiteHeader({ current }: { current?: Current }) {
   const burgerRef = useRef<HTMLButtonElement>(null);
   const lenis = useLenis();
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
   const lp = useLp();
   const pathname = usePathname();
   const { SERVICES } = useHomeContent();
@@ -170,9 +206,8 @@ export function SiteHeader({ current }: { current?: Current }) {
     icon: INDUSTRY_ICONS[slug],
   }));
 
-  /* The same page in the other language. */
-  const other = locale === "fr" ? "en" : "fr";
-  const switchHref = switchPath(pathname || "/", locale);
+  /* The same page in each other language, for the switcher. */
+  const otherLangs = localeLinks(pathname || "/", locale);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -311,11 +346,23 @@ export function SiteHeader({ current }: { current?: Current }) {
         </nav>
 
         <div className="nav-cta">
-          {/* FR / EN: the same page in the other language, at every width. */}
-          <a href={switchHref} className="lang-switch" hrefLang={other} lang={other} aria-label={t.switchLabel} title={t.switchLabel}>
-            {globe}
-            {other.toUpperCase()}
-          </a>
+          {/* FR / EN / AR: the same page in each other language, at every width. */}
+          <div className="lang-switch-group">
+            {otherLangs.map(({ locale: l, href }, i) => (
+              <a
+                key={l}
+                href={href}
+                className="lang-switch"
+                hrefLang={l}
+                lang={l}
+                aria-label={ENDONYM[l]}
+                title={ENDONYM[l]}
+              >
+                {i === 0 ? globe : null}
+                {LOCALE_LABEL[l]}
+              </a>
+            ))}
+          </div>
           <a href={lp(CONTACT_URL)} className="btn btn-primary">
             {t.quote}
             <svg className="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6">

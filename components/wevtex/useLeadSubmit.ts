@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "./locale";
@@ -44,12 +45,17 @@ const MSG = {
     network: "Network error. Check your connection or message us on WhatsApp.",
     incomplete: "Please give your name, a way to reach you and a short message.",
   },
+  ar: {
+    generic: "حدث خطأ ما. جرّب WhatsApp بدلاً من ذلك.",
+    network: "خطأ في الشبكة. تحقّق من اتصالك أو راسلنا على WhatsApp.",
+    incomplete: "الرجاء إدخال اسمك ووسيلة للتواصل معك ورسالة قصيرة.",
+  },
 };
 
 export function useLeadSubmit({ redirectTo }: { redirectTo?: string } = {}) {
   const router = useRouter();
   const locale = useLocale();
-  const msg = MSG[locale];
+  const msg = tr(MSG, locale);
   const target = redirectTo ?? (locale === "en" ? "/en/thank-you" : "/thank-you");
   const [status, setStatus] = useState<LeadStatus>("idle");
   const [error, setError] = useState("");

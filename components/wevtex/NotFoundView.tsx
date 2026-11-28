@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import "@/app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -21,10 +22,17 @@ const T = {
     lead: "The page you are looking for doesn't exist or has moved. Let's start again from the top.",
     cta: "Back to the homepage",
   },
+  ar: {
+    eyebrow: "// خطأ 404",
+    h1: "الصفحة ",
+    h1Em: "غير موجودة.",
+    lead: "الصفحة التي تبحث عنها غير موجودة أو نُقلت. لنبدأ من جديد.",
+    cta: "العودة إلى الرئيسية",
+  },
 };
 
 export function NotFoundView() {
-  const t = T[useLocale()];
+  const t = tr(T, useLocale());
   const lp = useLp();
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 /**
  * Wevtex homepage — a lean conversion funnel:
  * Hero → Problem → Services → Work → Proof → Testimonials → Industries → Pricing → FAQ → Contact.
@@ -76,10 +77,11 @@ const IC_ICONS = [
 /** "mars 2026" / "March 2026". Fixed time zone so the server and the browser
     agree: a date rendered from the visitor's zone would flip at midnight and
     trip hydration. */
-function fmtMonth(iso: string, locale: "fr" | "en"): string {
+function fmtMonth(iso: string, locale: "fr" | "en" | "ar"): string {
   const d = new Date(`${iso}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return "";
-  return new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
+  const intlLocale = locale === "fr" ? "fr-FR" : locale === "ar" ? "ar-MA" : "en-GB";
+  return new Intl.DateTimeFormat(intlLocale, {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
@@ -316,6 +318,109 @@ const T = {
     waBtn: "Ask my question",
     privacy: "Your details stay confidential. We never share them with anyone.",
   },
+  ar: {
+    guarantee: "الدفع على مراحل: لا تدفع إلا مقابل ما اعتمدته.",
+    eyebrow: "وكالة تسويق رقمي · الدار البيضاء · المغرب",
+    h1: "موقع في المغرب\nيجلب لك\nعملاء.",
+    h1Em: ["عملاء"],
+    heroSub: "من الدار البيضاء، نبني موقعك أو متجرك أو تطبيقك، ثم نجعلك ظاهراً على Google. السعر معلن، والأجل مكتوب، وكل شيء يبقى باسمك.",
+    quote: "اطلب عرض سعري المجاني",
+    seeWork: "شاهد المواقع المُسلَّمة",
+    heroAlt: "متجر إلكتروني معروض على حاسوب محمول وهاتف، مع نموّ الزيارات والمبيعات",
+    logosLead: "ائتمنونا على حضورهم الرقمي",
+    problemA: "موقعك يبدو جميلاً.",
+    problemB: "لكن كم من ",
+    problemEm: "العملاء",
+    problemC: " يجلب لك؟",
+    problemLines: [
+      "بطيء على الهاتف، غائب عن Google، يصعب تعديله دون معاودة الاتصال بالوكالة.",
+      "أو لا موقع أصلاً، مجرّد صفحة على Facebook لا تملكها.",
+      "نحن نبني العكس: موقع سريع يُعثَر عليه ويدفع الناس إلى الاتصال والشراء.",
+    ],
+    whyEyebrow: "ما الذي يتغيّر معنا",
+    whyA: "مفاجآت سيّئة؟ ",
+    whyEm: "أزلناها.",
+    promises: [
+      { h: "لا فاتورة مفاجئة", p: "السعر مكتوب في عرض السعر قبل أول يوم عمل. تدفع ذلك السعر، حتى لو استغرق المشروع وقتاً أطول ممّا خُطّط." },
+      { h: "نطاقك، لا يُحتجَز أبداً", p: "الموقع والنطاق وكل صلاحية دخول باسمك منذ التسليم. يمكنك تغيير المزوّد غداً دون أن تطلب منّا شيئاً." },
+      { h: "من يردّ عليك", p: "تتحدّث مع من يبني موقعك، على WhatsApp، خلال ساعات العمل. لا مقسّم، ولا مقاول من الباطن في الطرف الآخر من العالم." },
+      { h: "أجل يُحترَم", p: "الموقع التعريفي يُطلَق في 2 إلى 4 أسابيع، والمتجر في 4 إلى 8. التاريخ مكتوب في عرض السعر، لا يُرتجَل في الطريق." },
+    ],
+    citiesH2: "أينما كنت في المغرب، نعتني بموقعك.",
+    cityAria: (name: string) => `وكالة ويب في ${name}`,
+    bentoEyebrow: "ما نفعله لك",
+    bentoA: "كن مرئياً، كن المختار، ",
+    bentoEm: "اقبض.",
+    bentoIntro: "ثماني خدمات، خلف كلّ منها سؤال واحد: كم عميلاً إضافياً سيجلب لك هذا العمل؟",
+    workEyebrow: "إثبات حيّ",
+    workA: "لا تصدّقنا على كلمتنا، ",
+    workEm: "انقر.",
+    workLede: "مواقع سُلّمت وهي حيّة اليوم. افتح مشروعاً، ثم زُر الموقع الحقيقي.",
+    openSite: (title: string) => `افتح موقع ${title}`,
+    metricNote: "نتائج مقيسة عند عملائنا.",
+    visit: "زُر الموقع",
+    allWork: "شاهد كل المشاريع الحيّة",
+    stats: [
+      { to: 40, dec: 0, suffix: "+", label: "مشروعاً سُلّم", desc: "مواقع ومتاجر وتطبيقات، حيّة عند عملائنا." },
+      { to: 5, dec: 1, suffix: "", label: "تقييم Google", desc: "من تقييماتنا على Google، علنية ويقرؤها الجميع." },
+      { to: 8, dec: 0, suffix: "", label: "خدمات", desc: "من المواقع إلى روبوتات WhatsApp، دون تعدّد المزوّدين." },
+      { to: 100, dec: 0, suffix: "%", label: "باسمك", desc: "النطاق والكود والصلاحيات لكل موقع تُسلَّم للعميل." },
+    ],
+    nextSite: "الموقع التالي في هذه القائمة قد يكون موقعك.",
+    testiEyebrow: "تقييمات العملاء",
+    testiA: "تقييماتنا، ",
+    testiEm: "كاملة.",
+    testiSub:
+      "قليلة، وكلّها قابلة للتحقّق. كلّ تقييم منشور باسم صاحبه على ملفّنا على Google، على بُعد نقرة. نفضّل عرض حفنة حقيقية على جدار نكتبه بأنفسنا.",
+    rated: (n: number) => `تقييم ${n} من 5`,
+    reviewCount: (n: number) => (n > 1 ? `${n} تقييمات على Google` : "تقييم واحد على Google"),
+    readGoogle: "شاهد ملفّ Google",
+    seeOnGoogle: "اقرأ هذا التقييم على Google",
+    moreReviews: (n: number) => `شاهد كل التقييمات (${n})`,
+    fewerReviews: "عرض أقل",
+    checkLabel: "اطّلع على هذه أيضاً",
+    checkWork: (n: number) => `المواقع الـ ${n} التي سلّمناها، حيّة اليوم`,
+    checkPrices: "الأسعار، معلنة وبالدرهم",
+    viaGoogle: "تقييم Google",
+    viaDirect: "عميل موثَّق",
+    icEyebrow: "قطاعك",
+    icA: "الرياض لا يبيع مثل ",
+    icEm: "العيادة.",
+    icSubA: "عملاؤك لا يقرّرون مثل عملاء جارك.",
+    icSubB: "اختر قطاعك وشاهد ما ينفع فعلاً لك.",
+    icCards: [
+      { i: 0, label: "التجارة", desc: "بِع عبر الإنترنت دون إعادة الإجابة عن سؤال السعر مئة مرة على WhatsApp." },
+      { i: 1, label: "الضيافة", desc: "حجوزات مباشرة، دون عمولة المنصّات." },
+      { i: 3, label: "الصحة", desc: "أجندة تمتلئ، حتى والعيادة مغلقة." },
+      { i: 5, label: "التعليم", desc: "تسجيلات تتمّ عبر الإنترنت، لا عبر الهاتف." },
+      { i: 4, label: "اللوجستيك", desc: "طلبات عروض أسعار B2B تصل من تلقائها." },
+      { i: 2, label: "الخدمات المهنية", desc: "موقع يطمئن قبل أول لقاء." },
+      { i: 6, label: "الإبداع والتقنية", desc: "موقع يضاهي جودة عملك." },
+      { i: 7, label: "القطاع العام والجمعيات", desc: "تبرّعات ومتطوّعون ببضع نقرات." },
+    ],
+    icAlt: (label: string) => `موقع لقطاع ${label} في المغرب`,
+    prevSectors: "القطاعات السابقة",
+    nextSectors: "القطاعات التالية",
+    pricingEyebrow: "الأسعار",
+    pricingA: "السعر، قبل أن ",
+    pricingEm: "تتّصل بنا حتى.",
+    pricingSubA: "في غيرنا تحتاج اجتماعاً لتعرف السعر. هنا، هو على الصفحة.",
+    pricingSubB: "أخبرنا بما تحتاج: عرض السعر النهائي يتبع، ولا يتغيّر.",
+    popular: "الأكثر طلباً",
+    from: "من",
+    cur: "درهم",
+    noHidden: "لا رسوم خفيّة",
+    paySatisfied: "لا تدفع إلا حين ترضى",
+    offGrid: "مشروع خارج المألوف؟ سنُسعّره",
+    faqA: "ما الذي يشغل بالك ",
+    faqEm: "قبل التوقيع.",
+    faqSub: "السعر، الآجال، ملكية الموقع: إجابات صريحة عن الشكوك التي يشاركها الناس معنا غالباً.",
+    waH3: "ما زلت متردّداً في أمر ما؟",
+    waEm: "اسأل على WhatsApp",
+    waP: "يردّ شخص حقيقي، بالإنجليزية أو الفرنسية أو الدارجة، خلال ساعات العمل. دون التزام.",
+    waBtn: "اطرح سؤالي",
+    privacy: "تبقى بياناتك سرّية. لا نشاركها مع أحد.",
+  },
 };
 
 /* WORK — one accordion, one project open at a time.
@@ -358,7 +463,7 @@ export function HomeClient({
   clients: ClientLogo[];
 }) {
   const locale = useLocale();
-  const t = T[locale];
+  const t = tr(T, locale);
   const lp = useLp();
   const { SERVICES, FAQS } = useHomeContent();
   /* Real reviews only. When none are published the section does not render:
