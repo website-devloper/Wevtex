@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { JsonLd, faqSchema } from "@/components/seo/JsonLd";
 import { ContactView } from "@/components/wevtex/ContactView";
-import { CONTACT_FAQS_EN } from "@/lib/en/contact-content";
+import { CONTACT_FAQS_AR } from "@/lib/ar/contact-content";
 import { languageAlternates } from "@/lib/i18n-paths";
 
-/** /ar/contact — reuses English contact FAQs for now; chrome is Arabic.
- *  TODO(ar): lib/ar/contact-content. */
+/** /ar/contact — Arabic contact FAQs and chrome. */
 
 export const metadata: Metadata = {
   title: { absolute: "تواصل | عرض سعر لموقعك في المغرب | WEVTEX" },
@@ -23,8 +22,8 @@ export const metadata: Metadata = {
 export default function ArabicContactPage() {
   return (
     <>
-      <JsonLd data={faqSchema(CONTACT_FAQS_EN, "ar")} />
-      <ContactView faqs={CONTACT_FAQS_EN} />
+      <JsonLd data={faqSchema(CONTACT_FAQS_AR, "ar")} />
+      <ContactView faqs={CONTACT_FAQS_AR} />
     </>
   );
 }

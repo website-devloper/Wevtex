@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import { IaView } from "@/components/wevtex/IaView";
 import {
-  IA_META_EN,
-  IA_FAQS_EN,
-  IA_REALITY_EN,
-  IA_CAPABILITIES_EN,
-  IA_STEPS_EN,
-  IA_SECTORS_EN,
-} from "@/lib/en/ia-page-data";
+  IA_META_AR,
+  IA_FAQS_AR,
+  IA_REALITY_AR,
+  IA_CAPABILITIES_AR,
+  IA_STEPS_AR,
+  IA_SECTORS_AR,
+} from "@/lib/ar/ia-page-data";
 import { languageAlternates } from "@/lib/i18n-paths";
 import { JsonLd, breadcrumb, faqSchema, serviceSchema } from "@/components/seo/JsonLd";
 
-/** /ar/ai-automation-agency-morocco — reuses English AI-page data for now;
- *  chrome is Arabic. TODO(ar): lib/ar/ia-page-data. */
+/** /ar/ai-automation-agency-morocco — Arabic AI-page content and chrome. */
 
 const AR_PATH = "/ar/ai-automation-agency-morocco";
 
@@ -36,23 +35,23 @@ export default function ArabicAiPage() {
       <JsonLd
         data={serviceSchema({
           name: "AI agent development and automation",
-          description: IA_META_EN.description,
+          description: IA_META_AR.description,
           path: AR_PATH,
           serviceType: "Artificial intelligence development",
           areaServed: ["Morocco", "Casablanca", "Rabat", "Marrakech"],
           locale: "ar",
         })}
       />
-      <JsonLd data={faqSchema(IA_FAQS_EN, "ar")} />
+      <JsonLd data={faqSchema(IA_FAQS_AR, "ar")} />
       <JsonLd data={breadcrumb([{ name: "وكالة الذكاء الاصطناعي في المغرب", path: AR_PATH }], "ar")} />
       <IaView
         data={{
-          meta: IA_META_EN,
-          reality: IA_REALITY_EN,
-          capabilities: IA_CAPABILITIES_EN,
-          steps: IA_STEPS_EN,
-          sectors: IA_SECTORS_EN,
-          faqs: IA_FAQS_EN,
+          meta: IA_META_AR,
+          reality: IA_REALITY_AR,
+          capabilities: IA_CAPABILITIES_AR,
+          steps: IA_STEPS_AR,
+          sectors: IA_SECTORS_AR,
+          faqs: IA_FAQS_AR,
         }}
       />
     </>

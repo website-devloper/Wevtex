@@ -21,7 +21,7 @@ import { useLocale } from "./locale";
 export type LegalSection = { h: string; body: React.ReactNode };
 
 /* French sets a no-break space before the colon. */
-const T = { fr: { updated: "Mise à jour : " }, en: { updated: "Last updated: " } };
+const T = { fr: { updated: "Mise à jour : " }, en: { updated: "Last updated: " }, ar: { updated: "آخر تحديث: " } };
 
 export function LegalPage({
   eyebrow,

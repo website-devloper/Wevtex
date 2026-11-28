@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { FaqView } from "@/components/wevtex/FaqView";
-import { ALL_FAQS_EN, FAQ_GROUPS_EN } from "@/lib/en/faq-data";
+import { ALL_FAQS_AR, FAQ_GROUPS_AR } from "@/lib/ar/faq-data";
 import { JsonLd, breadcrumb, faqSchema } from "@/components/seo/JsonLd";
 import { languageAlternates } from "@/lib/i18n-paths";
 
-/** /ar/faq — reuses English FAQ data for now; chrome is Arabic.
- *  TODO(ar): lib/ar/faq-data. */
+/** /ar/faq — Arabic FAQ content and chrome. */
 
 export const metadata: Metadata = {
   title: { absolute: "الأسئلة الشائعة | تصميم المواقع في المغرب | WEVTEX" },
@@ -24,9 +23,9 @@ export const metadata: Metadata = {
 export default function ArabicFaqPage() {
   return (
     <>
-      <JsonLd data={faqSchema(ALL_FAQS_EN, "ar")} />
+      <JsonLd data={faqSchema(ALL_FAQS_AR, "ar")} />
       <JsonLd data={breadcrumb([{ name: "الأسئلة الشائعة", path: "/ar/faq" }], "ar")} />
-      <FaqView groups={FAQ_GROUPS_EN} />
+      <FaqView groups={FAQ_GROUPS_AR} />
     </>
   );
 }

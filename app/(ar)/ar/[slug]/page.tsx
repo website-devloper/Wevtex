@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CITIES_EN, CITY_SLUGS_EN, getCityEn } from "@/lib/en/cities-data";
+import { CITIES_AR, CITY_SLUGS_AR, getCityAr } from "@/lib/ar/cities-data";
 import { getService } from "@/lib/content";
 import type { Service } from "@/lib/services-data";
 import { SERVICE_URLS_EN, languageAlternates } from "@/lib/i18n-paths";
@@ -18,15 +18,15 @@ import { JsonLd, breadcrumb, faqSchema, localBusinessSchema, serviceSchema } fro
 
 export const dynamicParams = false;
 
-const clash = CITY_SLUGS_EN.filter((c) => Object.values(SERVICE_URLS_EN).includes(c));
+const clash = CITY_SLUGS_AR.filter((c) => Object.values(SERVICE_URLS_EN).includes(c));
 if (clash.length) throw new Error(`Arabic city and service pages share a URL: ${clash.join(", ")}`);
 
 export function generateStaticParams() {
-  return [...CITY_SLUGS_EN.map((slug) => ({ slug })), ...Object.values(SERVICE_URLS_EN).map((slug) => ({ slug }))];
+  return [...CITY_SLUGS_AR.map((slug) => ({ slug })), ...Object.values(SERVICE_URLS_EN).map((slug) => ({ slug }))];
 }
 
 async function resolve(slug: string) {
-  const city = getCityEn(slug);
+  const city = getCityAr(slug);
   if (city) return { kind: "city" as const, city };
   const service = await getService(slug, "en");
   if (service) return { kind: "service" as const, service };
@@ -110,5 +110,5 @@ export default async function ArabicKeywordPage({ params }: { params: Promise<{ 
   );
 }
 
-export type { CityEn } from "@/lib/en/cities-data";
-void CITIES_EN;
+export type { CityAr } from "@/lib/ar/cities-data";
+void CITIES_AR;

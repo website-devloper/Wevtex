@@ -57,6 +57,23 @@ const T = {
     nextA: "On the same ",
     nextEm: "topic.",
   },
+  ar: {
+    home: "الرئيسية",
+    crumbs: "مسار التنقّل",
+    minRead: " دقيقة قراءة",
+    min: " دقيقة",
+    serviceEyebrow: "الخدمة المرتبطة",
+    seePage: "اطّلع على ",
+    faqA: "ما يُسألنا ",
+    faqEm: "بعد ذلك.",
+    ctaText: "حالتك خاصّة؟ خمس عشرة دقيقة تكفي لتسعيرها.",
+    quote: "اطلب عرض سعري المجاني",
+    brief: "أرسل مُلخّصي",
+    nextEyebrow: "اقرأ تالياً",
+    allPosts: "كلّ المقالات",
+    nextA: "في الموضوع ",
+    nextEm: "نفسه.",
+  },
 };
 
 const ARROW = (

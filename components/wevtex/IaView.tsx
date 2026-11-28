@@ -112,6 +112,41 @@ const T = {
     waEm: "Message us on WhatsApp",
     waP: "We reply fast, in English, French or Darija.",
   },
+  ar: {
+    eyebrow: "الذكاء الاصطناعي · المغرب",
+    useCase: "تحدّث عن حالتي",
+    quote: "اطلب عرض سعري",
+    realityEyebrow: "ما يغيّره الذكاء الاصطناعي فعلاً",
+    realityA: "وقت يُستردّ، ",
+    realityEm: "لا سحر.",
+    buildEyebrow: "ما نبنيه",
+    buildA: "أربع عائلات ",
+    buildEm: "من الوكلاء.",
+    methodEyebrow: "طريقتنا",
+    methodA: "أربع خطوات، ",
+    methodEm: "ووكيل يعمل.",
+    methodP: "أوّل وكيل مفيد يعمل إنتاجياً خلال 1 إلى 4 أسابيع حسب عدد الأدوات المربوطة. تعتمد نموذجاً أوّلياً قبل الالتزام بالربط الكامل.",
+    whoEyebrow: "لمن",
+    whoA: "المجالات التي ",
+    whoEm: "تُجدي فيها فوراً.",
+    links: (lp: (p: string) => string) => (
+      <>
+        تتّصل الأتمتة بما هو قائم أصلاً: {" "}
+        <a href={lp(servicePath("whatsapp-bots"))}>خدمة روبوتات WhatsApp</a> لعلاقة العملاء، و
+        <a href={lp(servicePath("custom-solutions"))}>حلولنا المخصّصة</a> للربط الداخلي، و
+        <a href={lp(servicePath("website-creation"))}>الموقع</a> أو{" "}
+        <a href={lp(servicePath("mobile-apps"))}>التطبيق</a> الذي يرتكز عليه الوكيل.
+      </>
+    ),
+    ctaText: "أخبرنا بالمهمّة التي تكلّفك أكثر وقت. سنقول لك بصدق إن كانت قابلة للأتمتة.",
+    wa: "راسلنا على WhatsApp",
+    brief: "أرسل مُلخّصي",
+    faqA: "أسئلة عن ",
+    faqEm: "الذكاء الاصطناعي في الأعمال.",
+    waH3: "حالة استخدام في بالك؟",
+    waEm: "راسلنا على WhatsApp",
+    waP: "نردّ بسرعة، بالعربية أو الفرنسية أو الدارجة.",
+  },
 };
 
 export function IaView({ data }: { data: IaData }) {
