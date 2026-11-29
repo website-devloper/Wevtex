@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ArabicBlogPage() {
-  const posts = await getPosts("en");
+  const posts = await getPosts("ar");
   const blogJsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",

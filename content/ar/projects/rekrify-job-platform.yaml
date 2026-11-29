@@ -1,0 +1,15 @@
+title: "Rekrify"
+frenchProject: "rekrify-plateforme-emploi"
+category: "منصّة"
+description: "منصّة توظيف كاملة تربط المرشّحين المغاربة بأصحاب العمل: عروض عمل موثّقة، مطابقة ذكية، ملفّات شركات ومراسلة آنية مع المسؤولين عن التوظيف. مبنيّة للسرعة والثقة، بمسار ترشّح مبسّط."
+stack:
+  - "Next.js"
+  - "React"
+  - "Tailwind"
+metricValue: "فضاءان"
+metricLabel: "مرشّحون وأصحاب عمل، مع مراسلة"
+seo:
+  metaTitle: "Rekrify"
+  metaDescription: "تطوير منصّة توظيف عصرية في المغرب بعروض موثّقة ومطابقة ذكية للمرشّحين."
+  keyword: "منصّة توظيف Rekrify"
+  noindex: false

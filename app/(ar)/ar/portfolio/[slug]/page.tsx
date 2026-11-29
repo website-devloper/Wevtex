@@ -5,24 +5,23 @@ import { getProject, getProjects, getProjectSlugs } from "@/lib/content";
 import { languageAlternates } from "@/lib/i18n-paths";
 import { JsonLd, breadcrumb, creativeWorkSchema } from "@/components/seo/JsonLd";
 
-/** /ar/portfolio/[slug] — one delivered project. Reuses English project data
- *  for now; chrome is Arabic. TODO(ar): Arabic project collection. */
+/** /ar/portfolio/[slug] — one delivered project. Arabic project content and chrome. */
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getProjectSlugs("en")).map((slug) => ({ slug }));
+  return (await getProjectSlugs("ar")).map((slug) => ({ slug }));
 }
 
 async function neighbours(slug: string) {
-  const all = await getProjects("en");
+  const all = await getProjects("ar");
   const idx = all.findIndex((x) => x.slug === slug);
   return [1, 2, 3].map((n) => all[(idx + n) % all.length]).filter((x) => x.slug !== slug);
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = await getProject(slug, "en");
+  const p = await getProject(slug, "ar");
   if (!p) return {};
   const title = `${p.title}: ${p.category} في المغرب | WEVTEX`;
   const path = `/ar/portfolio/${p.slug}`;
@@ -44,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ArabicProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = await getProject(slug, "en");
+  const p = await getProject(slug, "ar");
   if (!p) notFound();
   const path = `/ar/portfolio/${p.slug}`;
 

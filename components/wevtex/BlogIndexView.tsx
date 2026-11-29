@@ -5,6 +5,7 @@ import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { useReveal } from "./useReveal";
+import { catLabel } from "./blogCategory";
 import { useLocale, useLp } from "./locale";
 import { postPath, formatPostDate, type PostCard } from "@/lib/blog-utils";
 import { WHATSAPP_URL, CONTACT_URL } from "@/lib/site-links";
@@ -108,7 +109,7 @@ export function BlogIndexView({ posts }: { posts: PostCard[] }) {
                 )}
                 <div className="blog-lead-body">
                   <span className="blog-meta">
-                    <span className="blog-cat">{lead.category}</span>
+                    <span className="blog-cat">{catLabel(lead.category, locale)}</span>
                     <time dateTime={lead.publishedAt}>{formatPostDate(lead.publishedAt, locale)}</time>
                     <span>{lead.readingMinutes}{t.minRead}</span>
                   </span>
@@ -135,7 +136,7 @@ export function BlogIndexView({ posts }: { posts: PostCard[] }) {
                       </span>
                     )}
                     <span className="blog-meta">
-                      <span className="blog-cat">{p.category}</span>
+                      <span className="blog-cat">{catLabel(p.category, locale)}</span>
                       <span>{p.readingMinutes}{t.min}</span>
                     </span>
                     <h2>{spacing(p.title)}</h2>

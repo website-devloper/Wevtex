@@ -1,0 +1,15 @@
+title: "Studio Photo"
+frenchProject: "site-studio-photographie"
+category: "معرض أعمال"
+description: "موقع معرض أعمال لاستوديو تصوير حائز على جوائز: معارض حسب التخصّص (أعراس، بورتريهات، فعاليات، تجاري)، صور بملء الشاشة وتواصل سهل. إطار هادئ تتحدّث فيه الصور عن نفسها."
+stack:
+  - "معرض"
+  - "سيو"
+  - "متجاوب"
+metricValue: "4 معارض"
+metricLabel: "أعراس، بورتريهات، فعاليات، تجاري"
+seo:
+  metaTitle: "Studio Photo"
+  metaDescription: "موقع معرض أعمال لاستوديو تصوير احترافي: أعراس، بورتريهات وفعاليات."
+  keyword: "موقع استوديو تصوير"
+  noindex: false

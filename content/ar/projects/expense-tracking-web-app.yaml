@@ -1,0 +1,15 @@
+title: "Floussy"
+frenchProject: "application-gestion-depenses"
+category: "تطبيق ويب"
+description: "تطبيق ويب للميزانيات الشخصية والعائلية: الإنفاق حسب التصنيف والتاجر والشهر، مسح الإيصالات، تصنيف تلقائي وأسئلة بلغة طبيعية عن سجلّك الخاصّ. بيانات كلّ مستخدم معزولة، مع تصدير وحذف في أيّ وقت."
+stack:
+  - "Next.js"
+  - "لوحة تحكّم"
+  - "مصادقة آمنة"
+metricValue: "دون اتّصال"
+metricLabel: "بيانات خاصّة، لكلّ مستخدم"
+seo:
+  metaTitle: "Floussy"
+  metaDescription: "تطوير تطبيق ويب لتتبّع النفقات الشخصية والعائلية."
+  keyword: "تطبيق تتبّع النفقات"
+  noindex: false

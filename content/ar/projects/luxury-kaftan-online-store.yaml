@@ -1,0 +1,15 @@
+title: "Maison Couture"
+frenchProject: "boutique-caftan-luxe"
+category: "تجارة إلكترونية"
+description: "متجر إلكتروني راقٍ للخياطة المغربية: قفاطين وجلابات وتكاشيط وقنادر مصنوعة يدوياً. تصفّح حسب المجموعة، صفحات منتجات مُتقنة، تعدّد العملات (الدرهم) ودفع مصمّم للعملاء الدوليين."
+stack:
+  - "تجارة إلكترونية"
+  - "Laravel"
+  - "متعدّد العملات"
+metricValue: "دفع CMI"
+metricLabel: "دفع إلكتروني، توصيل في المغرب"
+seo:
+  metaTitle: "Maison Couture"
+  metaDescription: "متجر إلكتروني لقفاطين مغربية فاخرة، مصنوعة يدوياً في مراكش."
+  keyword: "متجر قفاطين فاخرة إلكتروني"
+  noindex: false

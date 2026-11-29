@@ -1,0 +1,15 @@
+title: "M2 Immobilier"
+frenchProject: "plateforme-immobilier-prestige-maroc"
+category: "منصّة عقارية"
+description: "منصّة عقارات فاخرة لمراكش وكلّ المغرب: بحث متعدّد المعايير (مدينة، نوع، ميزانية، غرف نوم)، صفحات عقارات مفصّلة، تقييم مجاني وتواصل عبر WhatsApp. مدوّنة عقارية مدمجة تعزّز السيو."
+stack:
+  - "Next.js"
+  - "بحث متقدّم"
+  - "سيو"
+metricValue: "4 فلاتر"
+metricLabel: "مدينة، نوع، ميزانية، غرف نوم"
+seo:
+  metaTitle: "M2 Immobilier"
+  metaDescription: "تطوير منصّة عقارات فاخرة في المغرب: فيلات ورياضات وشقق راقية."
+  keyword: "منصّة عقارات فاخرة المغرب"
+  noindex: false

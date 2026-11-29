@@ -26,7 +26,8 @@ import type { Locale } from "./i18n";
 
 const reader = createReader(process.cwd(), config);
 
-const collectionFor = (locale: Locale) => (locale === "fr" ? reader.collections.posts : reader.collections.postsEn);
+const collectionFor = (locale: Locale) =>
+  locale === "fr" ? reader.collections.posts : locale === "ar" ? reader.collections.postsAr : reader.collections.postsEn;
 
 /* ------------------------------------------------------------- markdoc -- */
 
@@ -310,7 +311,7 @@ async function readProjects(locale: Locale): Promise<ProjectEntry[]> {
     });
   }
 
-  const en = await reader.collections.projectsEn.all();
+  const en = await (locale === "ar" ? reader.collections.projectsAr : reader.collections.projectsEn).all();
   return en.flatMap(({ slug, entry }) => {
     const e = entry as any;
     const base = byFrenchSlug.get(e.frenchProject);

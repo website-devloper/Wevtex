@@ -1,0 +1,15 @@
+title: "Koffee Kuento"
+frenchProject: "site-cafe-brunch-casablanca"
+category: "موقع تعريفي"
+description: "موقع ثنائي اللغة لمقهى قهوة مختصّة في النخيل: قائمة مصوّرة، مشروبات مميّزة، طلب عبر Glovo وسيو محلي (ساعات العمل، آراء Google، الاتّجاهات). مبنيّ لتحويل عمليات البحث المحلية إلى عملاء عند الطاولة."
+stack:
+  - "Next.js"
+  - "سيو محلي"
+  - "Glovo"
+metricValue: "لغتان"
+metricLabel: "قائمة مصوّرة، طلب عبر Glovo"
+seo:
+  metaTitle: "Koffee Kuento"
+  metaDescription: "موقع وسيو محلي لمقهى قهوة مختصّة في الدار البيضاء: قائمة، آراء Google وطلب إلكتروني."
+  keyword: "موقع مقهى الدار البيضاء"
+  noindex: false

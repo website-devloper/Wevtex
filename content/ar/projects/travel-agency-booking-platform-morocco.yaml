@@ -1,0 +1,15 @@
+title: "Follow Me Travel"
+frenchProject: "plateforme-agence-voyage-maroc"
+category: "منصّة"
+description: "منصّة حجز لوكالة أسفار مغربية: بحث حسب الوجهة والموضوع ونوع الرحلة، صفحات رحلات مفصّلة، أسفار داخلية ودولية ورحلات عمرة، حسابات عملاء ودفع إلكتروني. راحة وكالة حيّ بأسعار الإنترنت."
+stack:
+  - "تطوير ويب"
+  - "حجز إلكتروني"
+  - "مدفوعات"
+metricValue: "6"
+metricLabel: "وجهات دولية إلكترونياً"
+seo:
+  metaTitle: "Follow Me Travel"
+  metaDescription: "تطوير منصّة حجز أسفار في المغرب: بحث، رحلات ودفع إلكتروني."
+  keyword: "منصّة حجز وكالة أسفار المغرب"
+  noindex: false

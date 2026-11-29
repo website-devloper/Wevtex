@@ -149,9 +149,9 @@ const SERVICES: Opt[] = [
 
 /* ------------------------------------------------------------ collections -- */
 
-const post = (locale: "fr" | "en") =>
+const post = (locale: "fr" | "en" | "ar") =>
   collection({
-    label: locale === "fr" ? "Blog (français)" : "Blog (anglais)",
+    label: locale === "fr" ? "Blog (français)" : locale === "ar" ? "Blog (arabe)" : "Blog (anglais)",
     path: `content/${locale}/posts/*`,
     format: { contentField: "content" },
     slugField: "title",
@@ -249,7 +249,7 @@ const post = (locale: "fr" | "en") =>
       relatedPosts: fields.array(
         fields.relationship({
           label: locale === "fr" ? "Article" : "Post",
-          collection: locale === "fr" ? "posts" : "postsEn",
+          collection: locale === "fr" ? "posts" : locale === "ar" ? "postsAr" : "postsEn",
         }),
         {
           label: locale === "fr" ? "Articles à lire ensuite" : "Read next",
@@ -445,6 +445,35 @@ const projectsEn = collection({
     metricValue: fields.text({ label: "The number" }),
     metricLabel: fields.text({ label: "What it measures" }),
     seo: seo("en"),
+  },
+});
+
+const projectsAr = collection({
+  label: "Réalisations (arabe)",
+  path: "content/ar/projects/*",
+  format: { data: "yaml" },
+  slugField: "title",
+  columns: ["title", "frenchProject"],
+  schema: {
+    title: fields.slug({
+      name: { label: "Project name", validation: { isRequired: true } },
+      slug: { label: "Page address", description: "The Arabic page URL (same slug as the English one)." },
+    }),
+    frenchProject: fields.relationship({
+      label: "French version",
+      description: "Pick the project this one translates. Everything else — year, links, screenshot, order — comes from it.",
+      collection: "projects",
+      validation: { isRequired: true },
+    }),
+    category: fields.text({ label: "Category", validation: { isRequired: true } }),
+    description: fields.text({ label: "Description", multiline: true, validation: { isRequired: true } }),
+    stack: fields.array(fields.text({ label: "Technology" }), {
+      label: "Technologies",
+      itemLabel: (props) => props.value || "Technology",
+    }),
+    metricValue: fields.text({ label: "The number" }),
+    metricLabel: fields.text({ label: "What it measures" }),
+    seo: seo("ar"),
   },
 });
 
@@ -860,7 +889,7 @@ export default config({
   ui: {
     brand: { name: "Wevtex" },
     navigation: {
-      Contenu: ["posts", "postsEn", "projects", "projectsEn", "reviews", "clients"],
+      Contenu: ["posts", "postsEn", "postsAr", "projects", "projectsEn", "projectsAr", "reviews", "clients"],
       Pages: ["services", "servicesEn", "servicesAr"],
       "Réglages": ["pricing", "settings"],
     },
@@ -869,8 +898,10 @@ export default config({
   collections: {
     posts: post("fr"),
     postsEn: post("en"),
+    postsAr: post("ar"),
     projects,
     projectsEn,
+    projectsAr,
     services: service("fr"),
     servicesEn: service("en"),
     servicesAr: service("ar"),

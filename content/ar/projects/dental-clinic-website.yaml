@@ -1,0 +1,15 @@
+title: "Dentica"
+frenchProject: "site-clinique-dentaire"
+category: "موقع صحي"
+description: "موقع عصري لعيادة أسنان مبنيّ حول الحجز: العلاجات (زرع، تقويم، تجميل الأسنان)، فريق الأطبّاء، قائمة أسعار واضحة ونظام حجز إلكتروني. تصميم مطمئِن يحوّل الزوّار إلى مرضى."
+stack:
+  - "HTML5"
+  - "حجز إلكتروني"
+  - "متجاوب"
+metricValue: "3 تخصّصات"
+metricLabel: "زرع، تقويم، تجميل"
+seo:
+  metaTitle: "Dentica"
+  metaDescription: "موقع عيادة أسنان بحجز إلكتروني وعرض واضح للعلاجات."
+  keyword: "موقع عيادة أسنان"
+  noindex: false

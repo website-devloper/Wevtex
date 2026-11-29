@@ -1,0 +1,15 @@
+title: "EMAS Nettoyage"
+frenchProject: "site-service-nettoyage-maroc"
+category: "موقع تعريفي"
+description: "موقع تعريفي لشركة تنظيف احترافية: عرض واضح للخدمات (منازل، مكاتب، محلات، ما بعد البناء، نوافذ، تعقيم)، نطاقات الخدمة وطلب عرض سعر بسيط. مبنيّ لتحويل البحث إلى طلب خدمة."
+stack:
+  - "Next.js"
+  - "موقع تعريفي"
+  - "سيو"
+metricValue: "6"
+metricLabel: "أنواع خدمات مُبرَزة"
+seo:
+  metaTitle: "EMAS Nettoyage"
+  metaDescription: "موقع تعريفي لشركة تنظيف احترافية في المغرب، بالخدمات وعروض الأسعار الإلكترونية."
+  keyword: "موقع شركة تنظيف المغرب"
+  noindex: false

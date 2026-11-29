@@ -5,6 +5,7 @@ import "../../app/wevtex-home.css";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { useReveal } from "./useReveal";
+import { catLabel } from "./blogCategory";
 import { useLocale, useLp } from "./locale";
 import type { Post, PostBlock } from "@/lib/blog-data";
 import { postPath, formatPostDate, type PostCard } from "@/lib/blog-utils";
@@ -175,7 +176,7 @@ export function BlogPostView({ post, related }: { post: Post; related: PostCard[
 
             <div className="post-head reveal">
               <span className="blog-meta">
-                <span className="blog-cat">{post.category}</span>
+                <span className="blog-cat">{catLabel(post.category, locale)}</span>
                 <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt, locale)}</time>
                 <span>{post.readingMinutes}{t.minRead}</span>
               </span>
@@ -240,7 +241,7 @@ export function BlogPostView({ post, related }: { post: Post; related: PostCard[
                             </span>
                           )}
                           <span className="rail-text">
-                            <span className="rail-meta">{r.category} · {r.readingMinutes}{t.min}</span>
+                            <span className="rail-meta">{catLabel(r.category, locale)} · {r.readingMinutes}{t.min}</span>
                             <span className="rail-title">{spacing(r.title)}</span>
                           </span>
                         </a>

@@ -1,0 +1,15 @@
+title: "Raiide Media"
+frenchProject: "site-agence-creative-casablanca"
+category: "معرض أعمال"
+description: "موقع لوكالة إبداعية في الدار البيضاء: معرض أعمال قابل للتصفية، عرض الهويات البصرية، مقاطع فيديو مدمجة، صفحات خدمات مفصّلة وآراء العملاء. عرض غامر يضع العمل الإبداعي أولاً."
+stack:
+  - "Next.js"
+  - "معرض أعمال"
+  - "فيديو"
+metricValue: "معرض قابل للتصفية"
+metricLabel: "هويات، مقاطع، صفحات خدمات"
+seo:
+  metaTitle: "Raiide Media"
+  metaDescription: "موقع معرض أعمال لوكالة إبداعية رقمية في الدار البيضاء: هوية، فيديو وتسويق."
+  keyword: "موقع وكالة إبداعية الدار البيضاء"
+  noindex: false

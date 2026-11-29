@@ -1,0 +1,15 @@
+title: "JPM"
+frenchProject: "ecommerce-informatique-hightech-maroc"
+category: "تجارة إلكترونية"
+description: "متجر إلكتروني للتقنية: حواسيب محمولة، هواتف ذكية، شاشات وملحقات، ببحث حسب التصنيف، صفحات منتجات واضحة، عروض ديناميكية ودفع آمن. تجربة شراء سريعة مبنيّة لكتالوج يتغيّر بسرعة."
+stack:
+  - "Shopify"
+  - "تجارة إلكترونية"
+  - "كتالوج منتجات"
+metricValue: "7/7"
+metricLabel: "دعم وطلب إلكتروني"
+seo:
+  metaTitle: "JPM"
+  metaDescription: "متجر إلكترونيات وتقنية في المغرب: حواسيب، هواتف ذكية وملحقات."
+  keyword: "متجر إلكترونيات المغرب"
+  noindex: false

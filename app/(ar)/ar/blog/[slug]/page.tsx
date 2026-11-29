@@ -12,14 +12,14 @@ import { JsonLd, articleSchema, breadcrumb, faqSchema } from "@/components/seo/J
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getPostSlugs("en")).map((slug) => ({ slug }));
+  return (await getPostSlugs("ar")).map((slug) => ({ slug }));
 }
 
 const frSlugOf = (slug: string) => Object.keys(POST_SLUGS_EN).find((fr) => POST_SLUGS_EN[fr] === slug)!;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPost(slug, "en");
+  const post = await getPost(slug, "ar");
   if (!post) return {};
   const path = `/ar/blog/${post.slug}`;
   return {
@@ -42,10 +42,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ArabicBlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = await getPost(slug, "en");
+  const post = await getPost(slug, "ar");
   if (!post) notFound();
   const path = `/ar/blog/${post.slug}`;
-  const all = await getPosts("en");
+  const all = await getPosts("ar");
   const related = post.relatedPosts.flatMap((s) => {
     const r = all.find((p) => p.slug === s);
     return r ? [r] : [];
