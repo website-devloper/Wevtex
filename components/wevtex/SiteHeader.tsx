@@ -346,22 +346,39 @@ export function SiteHeader({ current }: { current?: Current }) {
         </nav>
 
         <div className="nav-cta">
-          {/* FR / EN / AR: the same page in each other language, at every width. */}
-          <div className="lang-switch-group">
-            {otherLangs.map(({ locale: l, href }, i) => (
-              <a
-                key={l}
-                href={href}
-                className="lang-switch"
-                hrefLang={l}
-                lang={l}
-                aria-label={ENDONYM[l]}
-                title={ENDONYM[l]}
-              >
-                {i === 0 ? globe : null}
-                {LOCALE_LABEL[l]}
-              </a>
-            ))}
+          {/* FR / EN / AR language dropdown: the trigger shows the current
+              language; the menu offers the same page in the other two. */}
+          <div className="lang-switch-group has-lang">
+            <button
+              type="button"
+              className="lang-switch lang-trigger"
+              aria-haspopup="menu"
+              aria-label={ENDONYM[locale]}
+              title={ENDONYM[locale]}
+              lang={locale}
+            >
+              {globe}
+              <span>{LOCALE_LABEL[locale]}</span>
+              <svg className="lang-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div className="lang-menu" role="menu">
+              {otherLangs.map(({ locale: l, href }) => (
+                <a
+                  key={l}
+                  href={href}
+                  className="lang-menu-item"
+                  hrefLang={l}
+                  lang={l}
+                  role="menuitem"
+                  aria-label={ENDONYM[l]}
+                >
+                  <span className="lang-menu-code">{LOCALE_LABEL[l]}</span>
+                  <span className="lang-menu-name">{ENDONYM[l]}</span>
+                </a>
+              ))}
+            </div>
           </div>
           <a href={lp(CONTACT_URL)} className="btn btn-primary">
             {t.quote}

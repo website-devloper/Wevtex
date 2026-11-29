@@ -5055,6 +5055,60 @@ html.menu-open .cc-bar { visibility: hidden; }
   .wevtex .nav-cta:has(.lang-switch) + .nav-burger { margin-left: 0; }
 }
 
+/* ---- Language dropdown ------------------------------------------------
+   The trigger keeps the pill look; the menu drops below it with the other
+   languages. Revealed on hover and on keyboard focus-within. */
+.wevtex .has-lang { position: relative; }
+.wevtex .lang-trigger { cursor: pointer; }
+.wevtex .lang-trigger .lang-chevron { margin-inline-start: 1px; transition: transform 180ms var(--ease-out); }
+.wevtex .has-lang:hover .lang-trigger .lang-chevron,
+.wevtex .has-lang:focus-within .lang-trigger .lang-chevron { transform: rotate(180deg); }
+.wevtex .lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  min-width: 164px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--bg-1);
+  border: 1px solid var(--hairline-d-strong);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms;
+  z-index: 100;
+}
+/* A hover bridge so the menu doesn't vanish crossing the 8px gap. */
+.wevtex .lang-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+.wevtex .has-lang:hover .lang-menu,
+.wevtex .has-lang:focus-within .lang-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.wevtex .lang-menu-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 9px 12px; border-radius: 9px;
+  color: var(--ink-on-dark); text-decoration: none;
+  transition: background 140ms var(--ease-out);
+}
+.wevtex .lang-menu-item:hover { background: var(--hairline-d); }
+.wevtex .lang-menu-code { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.7; }
+.wevtex .lang-menu-name { font-size: 14px; font-weight: 600; }
+/* On light pages the menu takes the cream ground, like the mega-dropdowns. */
+.wevtex.mode-light .lang-menu {
+  background: var(--bg-cream);
+  border-color: var(--hairline-c);
+  box-shadow: 0 20px 52px -14px rgba(16, 17, 18, 0.26), 0 2px 8px -2px rgba(16, 17, 18, 0.08);
+}
+.wevtex.mode-light .lang-menu-item { color: var(--ink-on-cream); }
+.wevtex.mode-light .lang-menu-item:hover { background: var(--hairline-c); }
+
 /* ===========================================================================
    Energy pass — 2026-09-12
    Restrained on purpose: ~180ms, 1-3px of movement, one colour shift per
