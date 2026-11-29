@@ -53,7 +53,7 @@ type Table = Record<string, Record<string, string>>;
 /** "6 000" in French copy, "6,000" in English copy. */
 export function formatAmount(value: string | undefined, locale: Locale = "fr"): string {
   if (!value) return "";
-  return locale === "en" ? value.replace(/[\s  ]+/g, ",") : value;
+  return locale !== "fr" ? value.replace(/[\s  ]+/g, ",") : value;
 }
 
 /**

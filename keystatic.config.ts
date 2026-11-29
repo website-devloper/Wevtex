@@ -15,7 +15,7 @@ import { block, wrapper } from "@keystatic/core/content-components";
 /* ---------------------------------------------------------------- shared -- */
 
 /** The SEO block, identical on every page-like entry. */
-const seo = (locale: "fr" | "en") =>
+const seo = (locale: "fr" | "en" | "ar") =>
   fields.object(
     {
       metaTitle: fields.text({
@@ -65,7 +65,7 @@ const seo = (locale: "fr" | "en") =>
   );
 
 /** q/a pairs, rendered on the page and sent to Google as FAQ schema. */
-const faqs = (locale: "fr" | "en") =>
+const faqs = (locale: "fr" | "en" | "ar") =>
   fields.array(
     fields.object({
       q: fields.text({ label: locale === "fr" ? "Question" : "Question", validation: { isRequired: true } }),
@@ -468,9 +468,9 @@ const lines = (label: string, description?: string) =>
  * reads is in this collection, including the sections further down the page,
  * because those are copy too, even if they are shaped.
  */
-const service = (locale: "fr" | "en") =>
+const service = (locale: "fr" | "en" | "ar") =>
   collection({
-    label: locale === "fr" ? "Prestations" : "Prestations (anglais)",
+    label: locale === "fr" ? "Prestations" : locale === "ar" ? "Prestations (arabe)" : "Prestations (anglais)",
     path: `content/${locale}/services/*`,
     format: { data: "yaml" },
     slugField: "name",
@@ -861,7 +861,7 @@ export default config({
     brand: { name: "Wevtex" },
     navigation: {
       Contenu: ["posts", "postsEn", "projects", "projectsEn", "reviews", "clients"],
-      Pages: ["services", "servicesEn"],
+      Pages: ["services", "servicesEn", "servicesAr"],
       "Réglages": ["pricing", "settings"],
     },
   },
@@ -873,6 +873,7 @@ export default config({
     projectsEn,
     services: service("fr"),
     servicesEn: service("en"),
+    servicesAr: service("ar"),
     reviews,
     clients,
   },

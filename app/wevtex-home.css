@@ -6271,12 +6271,18 @@ html:has(.cc-bar) .wevtex .float-actions { --cc-gap: 14px; }
    must point the reading way (in RTL, "forward" is toward the left).
    TODO(ar): pixel-level polish still wants a visual pass over /ar.
    ========================================================================== */
-[dir="rtl"] {
-  --font-sans: var(--font-arabic), "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-serif: var(--font-arabic), "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+/* The Latin font tokens are defined on `.wevtex` (specificity 0,1,0), not on
+   :root — so the Arabic override must also target `.wevtex` and out-rank it, or
+   every heading/paragraph inherits Onest (which has no Arabic glyphs) and falls
+   back to a system face. `html[dir="rtl"] .wevtex` is (0,2,1) and wins; the bare
+   `html[dir="rtl"]` covers anything rendered outside the `.wevtex` wrapper. */
+html[dir="rtl"],
+html[dir="rtl"] .wevtex {
+  --font-sans: var(--font-arabic), "Firjar", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-serif: var(--font-arabic), "Firjar", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  /* Space Mono has no Arabic glyphs; keep eyebrows/labels readable in Arabic. */
+  --font-mono: var(--font-arabic), "Firjar", "IBM Plex Sans Arabic", system-ui, sans-serif;
 }
-/* Space Mono has no Arabic glyphs; keep eyebrows/labels readable in Arabic. */
-[dir="rtl"] { --font-mono: var(--font-arabic), "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif; }
 
 /* Arabic typography: the Latin design uses tight negative tracking and a small
    base, both of which make Arabic script look cramped and faint. Arabic has no
@@ -6292,17 +6298,25 @@ html:has(.cc-bar) .wevtex .float-actions { --cc-gap: 14px; }
 [dir="rtl"] .wevtex h4,
 [dir="rtl"] .site-header .nav-label,
 [dir="rtl"] .footer-v2 h5 { letter-spacing: normal; }
-/* Display headings: a little larger and heavier so Arabic carries the weight. */
-[dir="rtl"] .wevtex .hero h1 { font-size: clamp(34px, 5.2vw, 70px); font-weight: 700; line-height: 1.25; }
+/* Firjar carries best at its top weight; Arabic display is set at 800. */
+[dir="rtl"] .wevtex .hero h1 { font-size: clamp(34px, 5.2vw, 70px); font-weight: 800; line-height: 1.25; }
 [dir="rtl"] .wevtex .hero h1 .serif-em { font-weight: 800; }
 [dir="rtl"] .wevtex .h-section,
-[dir="rtl"] .wevtex .page-hero h1 { font-weight: 700; line-height: 1.3; }
-/* Body + UI: nudge the base up so Arabic isn't visually smaller than the Latin. */
+[dir="rtl"] .wevtex .page-hero h1 { font-weight: 800; line-height: 1.3; }
+/* All content headings (incl. card titles) stay clearly heavier than the
+   now-bolder (600) Arabic body, so the hierarchy reads at a glance. */
+[dir="rtl"] .wevtex h1,
+[dir="rtl"] .wevtex h2,
+[dir="rtl"] .wevtex h3,
+[dir="rtl"] .wevtex h4 { font-weight: 800; }
+/* Body + UI: Arabic reads bigger and a touch bolder than the Latin base, so it
+   carries the same presence as the (heavier-looking) Latin weights. */
 [dir="rtl"] .wevtex .hero-sub,
 [dir="rtl"] .wevtex p,
 [dir="rtl"] .wevtex li,
 [dir="rtl"] .site-header .nav-label,
-[dir="rtl"] .wevtex .btn { font-size: 1.06em; }
+[dir="rtl"] .wevtex .btn { font-size: 1.16em; font-weight: 600; }
+[dir="rtl"] .wevtex .hero-sub { font-weight: 500; }
 /* Eyebrows/labels are set in mono + uppercase for Latin; Arabic has no case. */
 [dir="rtl"] .wevtex .eyebrow,
 [dir="rtl"] .wevtex .line-eyebrow,
@@ -6328,6 +6342,35 @@ html:has(.cc-bar) .wevtex .float-actions { --cc-gap: 14px; }
 
 /* Header nav underline grows from the reading edge. */
 [dir="rtl"] .site-header .nav-label::after { transform-origin: right; }
+
+/* Mega-dropdowns are left-anchored for LTR (triggers sit on the left, menus
+   grow right). In RTL the triggers sit on the right, so a left-anchored menu
+   overflows off the right edge. Right-anchor both menus so they grow leftward,
+   mirroring the LTR behaviour and staying on-screen. */
+[dir="rtl"] .wevtex .nav-links .mega-dropdown:not(.secteurs-dropdown) {
+  left: auto;
+  right: 0;
+  transform: translateX(40px) translateY(8px);
+}
+[dir="rtl"] .wevtex .nav-links .has-mega:hover .mega-dropdown:not(.secteurs-dropdown) {
+  transform: translateX(40px) translateY(0);
+}
+[dir="rtl"] .wevtex .mega-dropdown.secteurs-dropdown {
+  left: auto;
+  right: 0;
+  transform: translateX(0) translateY(8px);
+}
+[dir="rtl"] .wevtex .has-mega:hover .mega-dropdown.secteurs-dropdown {
+  transform: translateX(0) translateY(0);
+}
+/* The divider between the two Services columns sits on the left in LTR; in RTL
+   it belongs on the right of the second column. */
+[dir="rtl"] .wevtex .mega-cols .mega-col + .mega-col {
+  border-left: 0;
+  border-right: 1px solid var(--hairline-d);
+  padding-left: 0;
+  padding-right: 26px;
+}
 
 /* Process rail: the active-step indent and the vertical rule move to the right. */
 [dir="rtl"] .wevtex .process-step { transition: padding-right 0.4s var(--ease-out); }

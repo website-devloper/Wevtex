@@ -7,6 +7,7 @@ import { SiteFooter } from "./SiteFooter";
 import { useReveal } from "./useReveal";
 import { useLocale, useLp } from "./locale";
 import { ADDONS } from "@/lib/pricing";
+import { ADDONS_AR, SERVICE_PRICING_AR, localizeAddonPrice } from "@/lib/ar/pricing-ar";
 import { CONTACT_URL, WHATSAPP_URL, servicePath } from "@/lib/site-links";
 import type { Service } from "@/lib/services-data";
 
@@ -151,8 +152,8 @@ export function PricingPageView({ services }: { services: Service[] }) {
             <div className="container">
               <div className="tp-head reveal">
                 <div>
-                  <span className="eyebrow">{service.eyebrow}</span>
-                  <h2 className="h-section tp-h">{service.name}</h2>
+                  <span className="eyebrow">{(locale === "ar" && SERVICE_PRICING_AR[service.slug]?.eyebrow) || service.eyebrow}</span>
+                  <h2 className="h-section tp-h">{(locale === "ar" && SERVICE_PRICING_AR[service.slug]?.name) || service.name}</h2>
                 </div>
                 <a href={lp(servicePath(service.slug))} className="tp-see">
                   {t.seeService} {ARROW}
@@ -207,13 +208,13 @@ export function PricingPageView({ services }: { services: Service[] }) {
               {ADDONS.map((a) => (
                 <li key={a.id} className="addon-card">
                   <div className="addon-top">
-                    <h3 className="addon-h">{(a[locale as "fr" | "en"] ?? a.en).h}</h3>
+                    <h3 className="addon-h">{(locale === "ar" && ADDONS_AR[a.id]?.h) || (a[locale as "fr" | "en"] ?? a.en).h}</h3>
                     <span className="addon-price">
-                      {a.price}<span className="cur">{t.cur}</span>
-                      <span className="addon-unit">{tr(a.unit, locale)}</span>
+                      {localizeAddonPrice(a.price, locale)}<span className="cur">{t.cur}</span>
+                      <span className="addon-unit">{(locale === "ar" && ADDONS_AR[a.id]?.unit) || tr(a.unit, locale)}</span>
                     </span>
                   </div>
-                  <p className="addon-p">{(a[locale as "fr" | "en"] ?? a.en).p}</p>
+                  <p className="addon-p">{(locale === "ar" && ADDONS_AR[a.id]?.p) || (a[locale as "fr" | "en"] ?? a.en).p}</p>
                 </li>
               ))}
             </ul>

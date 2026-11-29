@@ -1,4 +1,5 @@
-import { Onest, Space_Mono, Cairo } from "next/font/google";
+import { Onest, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 /* Self-hosted via next/font (no render-blocking Google Fonts request, no
    layout shift), shared by both root layouts and the global 404.
@@ -16,15 +17,18 @@ const spaceMono = Space_Mono({
   display: "swap",
 });
 
-/* Arabic display + body face for the RTL site (/ar). Alexandria pairs with
-   Onest's geometry and weight range; its "latin" subset carries the Latin
-   digits and brand name that still appear in Arabic copy. Exposed as
-   --font-arabic, applied only under <html lang="ar"> so the LTR sites are
-   untouched. IBM Plex Sans Arabic / system-ui stand in as named fallbacks in
-   the CSS stack (see wevtex-home.css). */
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
+/* Arabic display + body face for the RTL site (/ar): Firjar, self-hosted via
+   next/font/local (no third-party request, no CSP dependency). Exposed as
+   --font-arabic and applied only under <html lang="ar"> via the [dir="rtl"]
+   stack in wevtex-home.css, so the LTR sites are untouched. */
+const firjar = localFont({
+  src: [
+    { path: "./firjar/Firjar-400.ttf", weight: "400", style: "normal" },
+    { path: "./firjar/Firjar-500.ttf", weight: "500", style: "normal" },
+    { path: "./firjar/Firjar-600.ttf", weight: "600", style: "normal" },
+    { path: "./firjar/Firjar-700.ttf", weight: "700", style: "normal" },
+    { path: "./firjar/Firjar-800.ttf", weight: "800", style: "normal" },
+  ],
   variable: "--font-arabic",
   display: "swap",
 });
@@ -32,5 +36,5 @@ const cairo = Cairo({
 export const fontVars = `${onest.variable} ${spaceMono.variable}`;
 
 /** Font variables for the Arabic site: the Latin faces (for the logo, digits and
-    Latin brand names) plus the Arabic face. */
-export const fontVarsAr = `${onest.variable} ${spaceMono.variable} ${cairo.variable}`;
+    Latin brand names) plus the self-hosted Arabic face (Firjar). */
+export const fontVarsAr = `${onest.variable} ${spaceMono.variable} ${firjar.variable}`;

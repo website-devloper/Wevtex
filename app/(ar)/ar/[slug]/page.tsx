@@ -28,7 +28,8 @@ export function generateStaticParams() {
 async function resolve(slug: string) {
   const city = getCityAr(slug);
   if (city) return { kind: "city" as const, city };
-  const service = await getService(slug, "en");
+  // Prefer the Arabic service body; fall back to English for any not yet translated.
+  const service = (await getService(slug, "ar")) ?? (await getService(slug, "en"));
   if (service) return { kind: "service" as const, service };
   return null;
 }

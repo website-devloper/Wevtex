@@ -18,6 +18,7 @@ import { createReader } from "@keystatic/core/reader";
 import config from "../keystatic.config";
 import type { Post, PostBlock } from "./blog-data";
 import { fillPricesDeep, formatAmount, PACKS } from "./pricing";
+import { PACK_AR } from "./ar/pricing-ar";
 import type { Service, PriceTier } from "./services-data";
 import { SERVICE_SEO } from "./service-seo";
 import { SERVICE_SEO_EN } from "./en/service-seo";
@@ -440,22 +441,32 @@ export async function getClients(): Promise<ClientLogo[]> {
  * top, exactly as they were when the data lived in code.
  */
 function tiersFor(serviceId: string, locale: Locale): PriceTier[] {
-  return (PACKS[serviceId] ?? []).map((t) => ({
-    name: (t[locale as "fr" | "en"] ?? t.en).name,
-    price: locale === "en" ? formatAmount(t.price, "en") : t.price,
-    note: (t[locale as "fr" | "en"] ?? t.en).note,
-    features: [...(t[locale as "fr" | "en"] ?? t.en).features],
+  return (PACKS[serviceId] ?? []).map((t) => {
+    const base = t[locale as "fr" | "en"] ?? t.en;
+    const ar = locale === "ar" ? PACK_AR[serviceId]?.[(t as { key?: string }).key ?? ""] : undefined;
+    return {
+    name: ar?.name ?? base.name,
+    price: formatAmount(t.price, locale),
+    note: ar?.note ?? base.note,
+    features: [...(ar?.features ?? base.features)],
     ...(t.featured ? { featured: true } : {}),
     ...(t.showFrom ? {} : { from: false }),
     ...(t.unit ? { unit: t.unit } : {}),
-  }));
+    };
+  });
 }
 
 /** Drops the empty objects the dashboard writes for a section left blank. */
 const presence = <T extends Record<string, any>>(value: T, has: (v: T) => boolean) => (has(value) ? value : undefined);
 
 async function readServices(locale: Locale): Promise<Service[]> {
-  const entries = await (locale === "fr" ? reader.collections.services : reader.collections.servicesEn).all();
+  const entries = await (
+    locale === "fr"
+      ? reader.collections.services
+      : locale === "ar"
+        ? reader.collections.servicesAr
+        : reader.collections.servicesEn
+  ).all();
 
   const services = entries
     .map(({ slug, entry }) => {
