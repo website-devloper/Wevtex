@@ -1892,7 +1892,7 @@
 .wevtex .pr-divider .dot { width: 5px; height: 5px; transform: rotate(45deg); background: var(--accent); }
 
 .wevtex .pr-price { display: flex; align-items: baseline; gap: 8px; font-size: clamp(38px, 4.4vw, 50px); font-weight: 400; letter-spacing: -0.035em; line-height: 1; }
-.wevtex .pr-price .cur { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.06em; margin: 0; color: var(--ink-on-cream-2); }
+.wevtex .pr-price .cur { font-family: var(--font-mono); font-size: 0.5em; letter-spacing: 0.02em; margin: 0; color: var(--ink-on-cream-2); }
 .wevtex .pr-card.featured .pr-price { color: #fff; }
 .wevtex .pr-card.featured .pr-price .cur { color: var(--accent); }
 .wevtex .pr-note { margin-top: 9px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-on-cream-3); }
@@ -2803,7 +2803,7 @@
 .wevtex .pr-grid-8 .pr-name { font-size: 16px; line-height: 1.25; }
 .wevtex .pr-grid-8 .pr-sub { font-size: 12.5px; line-height: 1.4; }
 .wevtex .pr-grid-8 .pr-price { font-size: 34px; }
-.wevtex .pr-grid-8 .pr-price .cur { font-size: 13px; }
+.wevtex .pr-grid-8 .pr-price .cur { font-size: 0.5em; }
 .wevtex .pr-grid-8 .pr-note { font-size: 10.5px; letter-spacing: 0.06em; }
 .wevtex .pr-grid-8 .pr-feats { gap: 9px; margin: 20px 0 24px; }
 .wevtex .pr-grid-8 .pr-feats li { font-size: 13px; line-height: 1.45; gap: 9px; }
@@ -2851,7 +2851,7 @@
 .wevtex .pr-grid-8 .pr-price {
   font-size: 32px; font-weight: 500; letter-spacing: -0.03em; line-height: 1;
 }
-.wevtex .pr-grid-8 .pr-price .cur { font-size: 12.5px; margin-left: 5px; }
+.wevtex .pr-grid-8 .pr-price .cur { font-size: 0.5em; margin-left: 5px; }
 .wevtex .pr-grid-8 .pr-note {
   font-size: 11px; letter-spacing: 0.02em; text-transform: none;
   margin-top: 7px; min-height: 30px;
@@ -2913,7 +2913,7 @@
 .wevtex .pr-grid-8 .pr-price {
   font-size: 32px; font-weight: 500; letter-spacing: -0.03em; line-height: 1;
 }
-.wevtex .pr-grid-8 .pr-price .cur { font-size: 12.5px; margin-left: 5px; }
+.wevtex .pr-grid-8 .pr-price .cur { font-size: 0.5em; margin-left: 5px; }
 .wevtex .pr-grid-8 .pr-note {
   font-size: 11px; letter-spacing: 0.02em; text-transform: none;
   margin-top: 7px; min-height: 30px;
@@ -2958,7 +2958,7 @@
   font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: #fff;
 }
 .wevtex .pr-grid-8 .pr-price .cur {
-  font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+  font-size: 0.5em; font-weight: 500; letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.55); margin: 0;
 }
 
@@ -4102,7 +4102,7 @@
 .wevtex .pricing-ink .pr-grid-8 .pr-name { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
 .wevtex .pricing-ink .pr-grid-8 .pr-sub { color: #56564e; font-size: 13px; }
 .wevtex .pricing-ink .pr-grid-8 .pr-price { font-size: 40px; font-weight: 700; letter-spacing: -0.035em; color: #101112; }
-.wevtex .pricing-ink .pr-grid-8 .pr-price .cur { font-size: 14px; font-weight: 700; color: var(--accent-deep); }
+.wevtex .pricing-ink .pr-grid-8 .pr-price .cur { font-size: 0.5em; font-weight: 700; color: var(--accent-deep); }
 .wevtex .pricing-ink .pr-grid-8 .pr-note { color: #56564e; font-weight: 500; }
 .wevtex .pricing-ink .pr-grid-8 .pr-feats li { color: #2f2f2d; font-size: 13.5px; font-weight: 500; }
 
@@ -4216,7 +4216,7 @@
 .wevtex .pricing-v2 .pr-name { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: #101112; }
 .wevtex .pricing-v2 .pr-sub { color: #56564e; font-size: 13px; }
 .wevtex .pricing-v2 .pr-price { font-size: 40px; font-weight: 700; letter-spacing: -0.035em; color: #101112; }
-.wevtex .pricing-v2 .pr-price .cur { font-size: 14px; font-weight: 700; color: var(--accent-deep); }
+.wevtex .pricing-v2 .pr-price .cur { font-size: 0.5em; font-weight: 700; color: var(--accent-deep); }
 .wevtex .pricing-v2 .pr-note { color: #56564e; font-weight: 500; }
 .wevtex .pricing-v2 .pr-feats li { color: #2f2f2d; font-size: 13.5px; font-weight: 500; align-items: flex-start; gap: 10px; line-height: 1.45; }
 .wevtex .pricing-v2 .pr-feats li svg { margin-top: -1px; background: var(--accent-soft); color: var(--accent-deep); }
@@ -6187,7 +6187,7 @@ html:has(.cc-bar) .wevtex .float-actions { --cc-gap: 14px; }
   color: var(--accent);
   white-space: nowrap;
 }
-.wevtex .addon-price .cur { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+.wevtex .addon-price .cur { font-size: 0.62em; font-weight: 600; letter-spacing: 0.02em; }
 .wevtex .addon-unit {
   margin-left: 2px;
   font-size: 12px; font-weight: 500; letter-spacing: 0;

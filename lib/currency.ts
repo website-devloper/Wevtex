@@ -12,7 +12,7 @@
 
 import type { Locale } from "./i18n";
 
-export type Currency = "MAD" | "USD" | "EUR" | "SAR" | "XOF";
+export type Currency = "MAD" | "USD" | "EUR" | "SAR";
 
 export const DEFAULT_CURRENCY: Currency = "MAD";
 
@@ -52,16 +52,10 @@ export const CURRENCIES: Record<Currency, CurrencyInfo> = {
     suffix: { fr: "SAR", en: "SAR", ar: "ر.س" },
     name: { fr: "Riyal saoudien (SAR)", en: "Saudi Riyal (SAR)", ar: "ريال سعودي (SAR)" },
   },
-  XOF: {
-    perMad: 60.73, // 1 EUR = 655.957 XOF, 1 EUR ≈ 10.8 MAD
-    step: 1000,
-    suffix: { fr: "FCFA", en: "FCFA", ar: "فرنك CFA" },
-    name: { fr: "Franc CFA (FCFA)", en: "CFA Franc (FCFA)", ar: "فرنك CFA (FCFA)" },
-  },
 };
 
 /** The order currencies appear in the picker. */
-export const CURRENCY_ORDER: Currency[] = ["MAD", "USD", "EUR", "SAR", "XOF"];
+export const CURRENCY_ORDER: Currency[] = ["MAD", "USD", "EUR", "SAR"];
 
 export function isCurrency(v: unknown): v is Currency {
   return typeof v === "string" && v in CURRENCIES;
