@@ -188,10 +188,12 @@ const arrowRight = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 const globe = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <circle cx="12" cy="12" r="10" />
-    <line x1="2" y1="12" x2="22" y2="12" />
-    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="12" cy="12" r="9" />
+    <line x1="3" y1="12" x2="21" y2="12" />
+    <path d="M12 3a13 13 0 0 1 0 18 13 13 0 0 1 0-18" />
+    <path d="M4.5 7.8c4.4 2.3 10.6 2.3 15 0" />
+    <path d="M4.5 16.2c4.4-2.3 10.6-2.3 15 0" />
   </svg>
 );
 
@@ -391,7 +393,7 @@ export function SiteHeader({ current }: { current?: Current }) {
           <div className="lang-switch-group has-lc" ref={lcRef}>
             <button
               type="button"
-              className="lang-switch lang-trigger"
+              className="lang-switch lc-icon-btn"
               aria-haspopup="dialog"
               aria-expanded={lcOpen}
               aria-label={lc.title}
@@ -399,10 +401,6 @@ export function SiteHeader({ current }: { current?: Current }) {
               onClick={() => setLcOpen((o) => !o)}
             >
               {globe}
-              <span>{LOCALE_LABEL[locale]}</span>
-              <svg className={lcOpen ? "lang-chevron is-open" : "lang-chevron"} viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M6 9l6 6 6-6" />
-              </svg>
             </button>
             {lcOpen && (
               <div className="lc-panel" role="dialog" aria-label={lc.title}>

@@ -5111,6 +5111,18 @@ html.menu-open .cc-bar { visibility: hidden; }
 
 /* ---- Language & currency panel ---------------------------------------- */
 .wevtex .has-lc { position: relative; }
+/* Icon-only round trigger: just the globe, modern and compact. */
+.wevtex .lang-switch.lc-icon-btn {
+  width: 42px; height: 42px; min-width: 42px; min-height: 42px;
+  padding: 0; gap: 0;
+  border-radius: 999px;
+  display: inline-grid; place-items: center; align-self: center;
+}
+.wevtex .lc-icon-btn svg { width: 21px; height: 21px; }
+.wevtex .lc-icon-btn[aria-expanded="true"] {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
 .wevtex .lang-chevron.is-open { transform: rotate(180deg); }
 .wevtex .lc-panel {
   position: absolute;
