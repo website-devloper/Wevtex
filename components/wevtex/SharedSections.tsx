@@ -13,6 +13,7 @@ import { tr } from "@/lib/i18n";
 import type { ReactNode } from "react";
 import { useHomeContent } from "./useHomeContent";
 import { useLocale, useLp } from "./locale";
+import { Money } from "./currency";
 import { WHATSAPP_URL, PRICING_URL, serviceWhatsAppUrl, servicePath } from "@/lib/site-links";
 
 const T = {
@@ -214,7 +215,7 @@ export function PricingGrid({
               {sv.price && (
                 <>
                   <span className="pr-from">{t.from}</span>
-                  <div className="pr-price">{sv.price}<span className="cur">{t.cur}</span></div>
+                  <div className="pr-price"><Money mad={sv.price} /></div>
                 </>
               )}
               {sv.note && <div className="pr-note">{sv.note}</div>}

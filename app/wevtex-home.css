@@ -5109,6 +5109,57 @@ html.menu-open .cc-bar { visibility: hidden; }
 .wevtex.mode-light .lang-menu-item { color: var(--ink-on-cream); }
 .wevtex.mode-light .lang-menu-item:hover { background: var(--hairline-c); }
 
+/* ---- Language & currency panel ---------------------------------------- */
+.wevtex .has-lc { position: relative; }
+.wevtex .lang-chevron.is-open { transform: rotate(180deg); }
+.wevtex .lc-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-end: 0;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  padding: 20px;
+  background: var(--bg-cream, #fff);
+  color: var(--ink-on-cream);
+  border: 1px solid var(--hairline-c);
+  border-radius: 18px;
+  box-shadow: 0 22px 54px -16px rgba(16, 17, 18, 0.34), 0 2px 10px -3px rgba(16, 17, 18, 0.12);
+  z-index: 110;
+  text-align: start;
+  animation: lc-in 160ms var(--ease-out);
+}
+@keyframes lc-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.wevtex .lc-title {
+  font-family: var(--font-display, inherit);
+  font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--ink-on-cream); margin: 0 0 16px;
+}
+.wevtex .lc-field + .lc-field { margin-top: 15px; }
+.wevtex .lc-label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--ink-on-cream-2, var(--ink-on-cream)); margin-bottom: 7px;
+}
+.wevtex .lc-select-wrap { position: relative; }
+.wevtex .lc-select {
+  -webkit-appearance: none; appearance: none;
+  width: 100%;
+  padding-block: 12px; padding-inline-start: 14px; padding-inline-end: 40px;
+  border: 1px solid var(--hairline-c-strong);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink-on-cream);
+  font-family: var(--font-sans); font-size: 15px; font-weight: 600;
+  line-height: 1.2; cursor: pointer;
+  transition: border-color 150ms var(--ease-out);
+}
+.wevtex .lc-select:hover { border-color: var(--ink-on-cream); }
+.wevtex .lc-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.wevtex .lc-caret {
+  position: absolute; top: 50%; inset-inline-end: 13px;
+  transform: translateY(-50%); pointer-events: none;
+  color: var(--ink-on-cream-2, #6b6b68);
+}
+
 /* ===========================================================================
    Energy pass — 2026-09-12
    Restrained on purpose: ~180ms, 1-3px of movement, one colour shift per

@@ -7,7 +7,9 @@ import { useLenis } from "lenis/react";
 import { useHomeContent } from "./useHomeContent";
 import { useLocale, useLp } from "./locale";
 import { localeLinks } from "@/lib/i18n-paths";
-import { tr, LOCALE_LABEL } from "@/lib/i18n";
+import { tr, LOCALE_LABEL, LOCALES } from "@/lib/i18n";
+import { useCurrency } from "./currency";
+import { CURRENCIES, CURRENCY_ORDER, type Currency } from "@/lib/currency";
 import { WHATSAPP_URL, TEL_URL, PHONE_DISPLAY, EMAIL, EMAIL_URL, CONTACT_URL, servicePath, industryPath, socialUrl, HOME_URL, PORTFOLIO_URL, PRICING_URL } from "@/lib/site-links";
 
 type Current = "services" | "work" | "reviews" | "pricing" | "contact";
@@ -148,6 +150,19 @@ const T = {
 /** How each language names itself, for the switcher's labels. */
 const ENDONYM: Record<string, string> = { fr: "Français", en: "English", ar: "العربية" };
 
+/** Labels for the language-and-currency panel, per UI language. */
+const LC_LABELS: Record<string, { title: string; lang: string; cur: string }> = {
+  fr: { title: "Langue et devise", lang: "Langue", cur: "Devise" },
+  en: { title: "Language and currency", lang: "Language", cur: "Currency" },
+  ar: { title: "اللغة والعملة", lang: "اللغة", cur: "العملة" },
+};
+
+const lcCaret = (
+  <svg className="lc-caret" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M6 9l6 6 6-6" />
+  </svg>
+);
+
 function MegaItem({ item }: { item: NavItem }) {
   return (
     <a href={item.href} className="mega-item">
@@ -180,6 +195,9 @@ export function SiteHeader({ current }: { current?: Current }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [panel, setPanel] = useState<"services" | "secteurs" | null>(null);
+  const [lcOpen, setLcOpen] = useState(false);
+  const lcRef = useRef<HTMLDivElement>(null);
+  const { currency, setCurrency } = useCurrency();
   const barRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const lenis = useLenis();
@@ -208,6 +226,24 @@ export function SiteHeader({ current }: { current?: Current }) {
 
   /* The same page in each other language, for the switcher. */
   const otherLangs = localeLinks(pathname || "/", locale);
+  const lc = LC_LABELS[locale] ?? LC_LABELS.en;
+
+  /* Close the language/currency panel on outside click or Escape. */
+  useEffect(() => {
+    if (!lcOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (lcRef.current && !lcRef.current.contains(e.target as Node)) setLcOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLcOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [lcOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -346,39 +382,68 @@ export function SiteHeader({ current }: { current?: Current }) {
         </nav>
 
         <div className="nav-cta">
-          {/* FR / EN / AR language dropdown: the trigger shows the current
-              language; the menu offers the same page in the other two. */}
-          <div className="lang-switch-group has-lang">
+          {/* Language and currency: a globe trigger opens a panel with a
+              language picker (navigates) and a currency picker (live). */}
+          <div className="lang-switch-group has-lc" ref={lcRef}>
             <button
               type="button"
               className="lang-switch lang-trigger"
-              aria-haspopup="menu"
-              aria-label={ENDONYM[locale]}
-              title={ENDONYM[locale]}
-              lang={locale}
+              aria-haspopup="dialog"
+              aria-expanded={lcOpen}
+              aria-label={lc.title}
+              title={lc.title}
+              onClick={() => setLcOpen((o) => !o)}
             >
               {globe}
               <span>{LOCALE_LABEL[locale]}</span>
-              <svg className="lang-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <svg className={lcOpen ? "lang-chevron is-open" : "lang-chevron"} viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M6 9l6 6 6-6" />
               </svg>
             </button>
-            <div className="lang-menu" role="menu">
-              {otherLangs.map(({ locale: l, href }) => (
-                <a
-                  key={l}
-                  href={href}
-                  className="lang-menu-item"
-                  hrefLang={l}
-                  lang={l}
-                  role="menuitem"
-                  aria-label={ENDONYM[l]}
-                >
-                  <span className="lang-menu-code">{LOCALE_LABEL[l]}</span>
-                  <span className="lang-menu-name">{ENDONYM[l]}</span>
-                </a>
-              ))}
-            </div>
+            {lcOpen && (
+              <div className="lc-panel" role="dialog" aria-label={lc.title}>
+                <div className="lc-title">{lc.title}</div>
+
+                <div className="lc-field">
+                  <label className="lc-label" htmlFor="lc-lang">{lc.lang}</label>
+                  <div className="lc-select-wrap">
+                    <select
+                      id="lc-lang"
+                      className="lc-select"
+                      value={locale}
+                      onChange={(e) => {
+                        const l = e.target.value;
+                        if (l === locale) return;
+                        const href = otherLangs.find((o) => o.locale === l)?.href;
+                        if (href) window.location.assign(href);
+                      }}
+                    >
+                      {LOCALES.map((l) => (
+                        <option key={l} value={l} lang={l}>{ENDONYM[l]}</option>
+                      ))}
+                    </select>
+                    {lcCaret}
+                  </div>
+                </div>
+
+                <div className="lc-field">
+                  <label className="lc-label" htmlFor="lc-cur">{lc.cur}</label>
+                  <div className="lc-select-wrap">
+                    <select
+                      id="lc-cur"
+                      className="lc-select"
+                      value={currency}
+                      onChange={(e) => setCurrency(e.target.value as Currency)}
+                    >
+                      {CURRENCY_ORDER.map((c) => (
+                        <option key={c} value={c}>{CURRENCIES[c].name[locale]}</option>
+                      ))}
+                    </select>
+                    {lcCaret}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
           <a href={lp(CONTACT_URL)} className="btn btn-primary">
             {t.quote}

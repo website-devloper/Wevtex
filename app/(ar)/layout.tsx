@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { serializeJsonLd } from "@/components/seo/JsonLd";
 import { fontVarsAr } from "@/lib/fonts";
 import { LocaleProvider } from "@/components/wevtex/locale";
+import { CurrencyProvider } from "@/components/wevtex/currency";
 import { AnalyticsConsent } from "@/components/wevtex/AnalyticsConsent";
 import { SmoothScroll } from "@/components/wevtex/SmoothScroll";
 import { SITE_URL, abs } from "@/lib/seo";
@@ -164,8 +165,10 @@ export default function ArabicRootLayout({ children }: Readonly<{ children: Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }} />
         <a href="#main" className="skip-link">الانتقال إلى المحتوى</a>
         <LocaleProvider locale="ar">
-          <SmoothScroll>{children}</SmoothScroll>
-          <AnalyticsConsent gaId={GA_ID} />
+          <CurrencyProvider>
+            <SmoothScroll>{children}</SmoothScroll>
+            <AnalyticsConsent gaId={GA_ID} />
+          </CurrencyProvider>
         </LocaleProvider>
       </body>
     </html>

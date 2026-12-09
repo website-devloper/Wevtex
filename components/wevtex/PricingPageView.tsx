@@ -7,7 +7,8 @@ import { SiteFooter } from "./SiteFooter";
 import { useReveal } from "./useReveal";
 import { useLocale, useLp } from "./locale";
 import { ADDONS } from "@/lib/pricing";
-import { ADDONS_AR, SERVICE_PRICING_AR, localizeAddonPrice } from "@/lib/ar/pricing-ar";
+import { ADDONS_AR, SERVICE_PRICING_AR } from "@/lib/ar/pricing-ar";
+import { Money } from "./currency";
 import { CONTACT_URL, WHATSAPP_URL, servicePath } from "@/lib/site-links";
 import type { Service } from "@/lib/services-data";
 
@@ -173,8 +174,7 @@ export function PricingPageView({ services }: { services: Service[] }) {
                     <div className="pr-divider"></div>
                     {tier.from !== false && <span className="pr-from">{t.from}</span>}
                     <div className="pr-price">
-                      {tier.price}
-                      <span className="cur">{t.cur}</span>
+                      <Money mad={tier.price} />
                       {tier.unit && <span className="pr-unit">{tier.unit}</span>}
                     </div>
                     <div className="pr-note">{tier.note}</div>
@@ -210,7 +210,8 @@ export function PricingPageView({ services }: { services: Service[] }) {
                   <div className="addon-top">
                     <h3 className="addon-h">{(locale === "ar" && ADDONS_AR[a.id]?.h) || (a[locale as "fr" | "en"] ?? a.en).h}</h3>
                     <span className="addon-price">
-                      {localizeAddonPrice(a.price, locale)}<span className="cur">{t.cur}</span>
+                      {/partir de/i.test(a.price) ? <span className="addon-from">{locale === "ar" ? "من " : locale === "fr" ? "dès " : "from "}</span> : null}
+                      <Money mad={a.price} />
                       <span className="addon-unit">{(locale === "ar" && ADDONS_AR[a.id]?.unit) || tr(a.unit, locale)}</span>
                     </span>
                   </div>

@@ -19,6 +19,7 @@ import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { StickyCta } from "../StickyCta";
 import { useReveal } from "../useReveal";
+import { Money } from "../currency";
 import { SERVICE_ICONS, CtaBand } from "../SharedSections";
 import { useHomeContent } from "../useHomeContent";
 import { useLocale, useLp } from "../locale";
@@ -402,8 +403,7 @@ export function ServiceDetailView({ service }: { service: Service }) {
                   <div className="pr-divider"></div>
                   {tier.from !== false && <span className="pr-from">{t.from}</span>}
                   <div className="pr-price">
-                    {tier.price}
-                    <span className="cur">{t.cur}</span>
+                    <Money mad={tier.price} />
                     {tier.unit && <span className="pr-unit">{tier.unit}</span>}
                   </div>
                   <div className="pr-note">{tier.note}</div>
